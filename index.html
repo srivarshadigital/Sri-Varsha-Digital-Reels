@@ -104,7 +104,7 @@
     <section class="relative hero-glow pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 border-b border-zinc-900">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <!-- Left / Center Hero Content -->
-            <div class="lg:col-span-9 text-center">
+            <div id="heroContentCol" class="lg:col-span-9 text-center transition-all duration-300">
                 <!-- Status Pill Badge -->
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-amber-500/25 text-xs sm:text-sm font-medium text-zinc-200 mb-6 sm:mb-8">
                     <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
@@ -972,19 +972,32 @@
         function renderSideAd() {
             const heroAdWrapper = document.getElementById('heroSideAdWrapper');
             const heroAdContent = document.getElementById('heroSideAdContent');
+            const heroContentCol = document.getElementById('heroContentCol');
             if (!heroAdWrapper || !heroAdContent) return;
 
             if (!isSideAdEnabled() || sideAdDismissed) {
                 heroAdWrapper.classList.add('hidden');
+                if (heroContentCol) {
+                    heroContentCol.classList.remove('lg:col-span-9');
+                    heroContentCol.classList.add('lg:col-span-12');
+                }
                 return;
             }
             const activeOffers = getOffers().filter(o => o.active);
             const offer = activeOffers.find(o => o.featured) || activeOffers[0];
             if (!offer) {
                 heroAdWrapper.classList.add('hidden');
+                if (heroContentCol) {
+                    heroContentCol.classList.remove('lg:col-span-9');
+                    heroContentCol.classList.add('lg:col-span-12');
+                }
                 return;
             }
             heroAdWrapper.classList.remove('hidden');
+            if (heroContentCol) {
+                heroContentCol.classList.remove('lg:col-span-12');
+                heroContentCol.classList.add('lg:col-span-9');
+            }
             heroAdContent.innerHTML = `
                 <div class="px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-wider">${offer.badge}</div>
                 <div class="space-y-1.5">
@@ -1003,7 +1016,12 @@
         function dismissSideAd() {
             sideAdDismissed = true;
             const heroAdWrapper = document.getElementById('heroSideAdWrapper');
+            const heroContentCol = document.getElementById('heroContentCol');
             if (heroAdWrapper) heroAdWrapper.classList.add('hidden');
+            if (heroContentCol) {
+                heroContentCol.classList.remove('lg:col-span-9');
+                heroContentCol.classList.add('lg:col-span-12');
+            }
         }
         function toggleSideAdGlobal() {
             const enabled = document.getElementById('sideAdGlobalToggle').checked;
