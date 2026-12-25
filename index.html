@@ -503,14 +503,14 @@
             <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
                 <div>
                     <h3 class="font-display font-bold text-lg text-white">My Bookings</h3>
-                    <p class="text-xs text-zinc-400">Look up your saved orders by ID, name, or phone.</p>
+                    <p class="text-xs text-zinc-400">Enter your full 10-digit phone number to view your orders.</p>
                 </div>
                 <button onclick="closeBookingsDrawer()" class="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             <div class="p-4 border-b border-zinc-800">
-                <input id="drawerSearchInput" type="text" oninput="renderDrawerBookings()" placeholder="Search Order ID, name, or phone..." class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                <input id="drawerSearchInput" type="tel" maxlength="15" oninput="renderDrawerBookings()" placeholder="Enter full 10-digit phone number..." class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
             </div>
             <div id="drawerBookingsList" class="flex-1 overflow-y-auto p-4 space-y-3">
                 <!-- Populated dynamically -->
@@ -1449,11 +1449,10 @@
         }
 
         function updateBookingBadge() {
-            const count = getBookings().length;
             const badge = document.getElementById('navBookingCount');
             if (!badge) return;
-            badge.textContent = count;
-            badge.classList.toggle('hidden', count === 0);
+            badge.textContent = '0';
+            badge.classList.add('hidden');
         }
 
         // ---------- My Bookings Drawer ----------
@@ -1469,15 +1468,22 @@
             drawer.classList.remove('flex');
         }
         function renderDrawerBookings() {
-            const q = (document.getElementById('drawerSearchInput').value || '').toLowerCase();
-            const list = getBookings().filter(b =>
-                b.orderId.toLowerCase().includes(q) ||
-                b.name.toLowerCase().includes(q) ||
-                b.phone.toLowerCase().includes(q)
-            );
+            const rawInput = (document.getElementById('drawerSearchInput').value || '').trim();
+            const enteredDigits = rawInput.replace(/\D/g, '');
             const container = document.getElementById('drawerBookingsList');
+
+            if (enteredDigits.length < 10) {
+                container.innerHTML = `<p class="text-sm text-zinc-400 text-center py-10">Please enter your full 10-digit phone number to view your booking details.</p>`;
+                return;
+            }
+
+            const list = getBookings().filter(b => {
+                const phoneDigits = String(b.phone || '').replace(/\D/g, '');
+                return phoneDigits === enteredDigits || (phoneDigits.length >= 10 && enteredDigits.endsWith(phoneDigits)) || (enteredDigits.length >= 10 && phoneDigits.endsWith(enteredDigits));
+            });
+
             if (list.length === 0) {
-                container.innerHTML = `<p class="text-sm text-zinc-500 text-center py-10">No bookings found.</p>`;
+                container.innerHTML = `<p class="text-sm text-zinc-500 text-center py-10">No bookings found for this phone number.</p>`;
                 return;
             }
             container.innerHTML = list.map(b => `
