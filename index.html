@@ -604,9 +604,39 @@
             <div class="flex-1 overflow-y-auto p-5">
                 <!-- TAB 1: BOOKINGS -->
                 <div id="adminTabBookings" class="space-y-4">
+                    <!-- Orders, Payments, Pending Reels & Pending Bills KPI Summary -->
+                    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800">
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Total Orders</div>
+                            <div id="kpiTotalOrders" class="font-display font-extrabold text-2xl text-white mt-1">0</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-amber-500/30">
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Pending Reels</div>
+                            <div id="kpiPendingReels" class="font-display font-extrabold text-2xl text-amber-400 mt-1">0</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-emerald-500/30">
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Paid Revenue</div>
+                            <div id="kpiPaidRevenue" class="font-display font-extrabold text-xl text-emerald-400 mt-1">₹0</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-red-500/30">
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-red-400">Pending Bills</div>
+                            <div id="kpiPendingBills" class="font-display font-extrabold text-xl text-red-400 mt-1">₹0</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 col-span-2 lg:col-span-1">
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Payment Modes</div>
+                            <div id="kpiPaymentModes" class="text-[11px] text-zinc-300 mt-1.5 leading-snug">No data yet</div>
+                        </div>
+                    </div>
+
                     <div class="flex flex-wrap items-center justify-between gap-3">
-                        <h4 class="font-display font-bold text-base text-white">Customer Bookings</h4>
-                        <input id="adminBookingSearch" type="text" oninput="renderAdminBookings()" placeholder="Search ID, name, phone..." class="w-full sm:w-64 bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h4 class="font-display font-bold text-base text-white mr-2">Orders &amp; Bills</h4>
+                            <button type="button" onclick="setAdminOrderFilter('all', this)" class="order-filter-pill px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-black">All</button>
+                            <button type="button" onclick="setAdminOrderFilter('pending_reels', this)" class="order-filter-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-amber-400/50">Pending Reels</button>
+                            <button type="button" onclick="setAdminOrderFilter('pending_bills', this)" class="order-filter-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-red-400/50">Pending Bills</button>
+                            <button type="button" onclick="setAdminOrderFilter('paid', this)" class="order-filter-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-emerald-400/50">Paid</button>
+                        </div>
+                        <input id="adminBookingSearch" type="text" oninput="renderAdminBookings()" placeholder="Search ID, name, phone, mode..." class="w-full sm:w-64 bg-zinc-900 border border-zinc-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
                     </div>
                     <div id="adminBookingsList" class="space-y-3"></div>
                 </div>
@@ -1009,6 +1039,89 @@
             const val = localStorage.getItem(SIDE_AD_ENABLED_KEY);
             return val === null ? true : val === 'true';
         }
+        // ---------- Admin Login & Panel UI Helpers ----------
+        function isAdminLoggedIn() {
+            return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+        }
+        function syncAdminNavState() {
+            const textEl = document.getElementById('adminNavBtnText');
+            if (!textEl) return;
+            textEl.textContent = isAdminLoggedIn() ? 'Admin Panel' : 'Admin Login';
+        }
+        function handleAdminNavClick() {
+            if (isAdminLoggedIn()) {
+                openAdminPanel();
+            } else {
+                openAdminLogin();
+            }
+        }
+        function openAdminLogin() {
+            const modal = document.getElementById('adminLoginModal');
+            const err = document.getElementById('adminLoginError');
+            if (err) err.classList.add('hidden');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+        function closeAdminLogin() {
+            const modal = document.getElementById('adminLoginModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+        function toggleAdminPasswordVisibility() {
+            const input = document.getElementById('adminPassword');
+            const icon = document.getElementById('adminPassEyeIcon');
+            if (!input || !icon) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash text-xs';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye text-xs';
+            }
+        }
+        function openAdminPanel() {
+            const modal = document.getElementById('adminPanelModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            const topToggle = document.getElementById('topAdGlobalToggle');
+            const sideToggle = document.getElementById('sideAdGlobalToggle');
+            if (topToggle) topToggle.checked = isTopAdBannerEnabled();
+            if (sideToggle) sideToggle.checked = isSideAdEnabled();
+            renderAdminBookings();
+            renderAdminOffers();
+            renderAdminReels();
+            loadSiteSettingsForm();
+            updateSupabaseStatusUI();
+        }
+        function closeAdminPanel() {
+            const modal = document.getElementById('adminPanelModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+        function switchAdminTab(tab, btn) {
+            document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                b.className = 'admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 hover:text-white flex items-center gap-2 transition-all';
+            });
+            if (btn) {
+                btn.className = 'admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-amber-400 text-black flex items-center gap-2 transition-all';
+            }
+            ['bookings', 'offers', 'reels', 'settings'].forEach(t => {
+                const panel = document.getElementById('adminTab' + t.charAt(0).toUpperCase() + t.slice(1));
+                if (panel) panel.classList.toggle('hidden', t !== tab);
+            });
+            if (tab === 'bookings') renderAdminBookings();
+            if (tab === 'offers') renderAdminOffers();
+            if (tab === 'reels') renderAdminReels();
+            if (tab === 'settings') loadSiteSettingsForm();
+        }
         // ---------- Side Advertisement (Hero Right Box) ----------
         let sideAdDismissed = false;
         function renderSideAd() {
@@ -1379,138 +1492,123 @@
                         <span class="text-zinc-500">Due: ${b.deliveryDate}</span>
                         <span class="font-bold text-white">₹${b.total.toLocaleString('en-IN')}</span>
                     </div>
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="text-zinc-400">Mode: <strong class="text-zinc-200">${b.paymentMode || 'UPI'}</strong></span>
+                        <span class="font-bold ${((b.total || 0) - (b.paidAmount || 0)) > 0 ? 'text-red-400' : 'text-emerald-400'}">
+                            ${((b.total || 0) - (b.paidAmount || 0)) > 0 ? `Pending: ₹${((b.total || 0) - (b.paidAmount || 0)).toLocaleString('en-IN')}` : 'Paid in Full'}
+                        </span>
+                    </div>
                 </div>
             `).join('');
         }
-
-        // ---------- Admin Auth & Dashboard ----------
-        function isAdminLoggedIn() {
-            return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
-        }
-        function syncAdminNavState() {
-            const text = document.getElementById('adminNavBtnText');
-            if (text) text.textContent = isAdminLoggedIn() ? 'Admin Panel' : 'Admin Login';
-        }
-        function handleAdminNavClick() {
-            if (isAdminLoggedIn()) openAdminPanel();
-            else openAdminLogin();
-        }
-        function openAdminLogin() {
-            const modal = document.getElementById('adminLoginModal');
-            document.getElementById('adminLoginError').classList.add('hidden');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-        function closeAdminLogin() {
-            const modal = document.getElementById('adminLoginModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-        function toggleAdminPasswordVisibility() {
-            const input = document.getElementById('adminPassword');
-            const icon = document.getElementById('adminPassEyeIcon');
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.classList.replace('fa-eye', 'fa-eye-slash');
-            } else {
-                input.type = 'password';
-                icon.classList.replace('fa-eye-slash', 'fa-eye');
-            }
-        }
-        function submitAdminLogin(e) {
-            e.preventDefault();
-            const user = document.getElementById('adminUsername').value.trim().toLowerCase();
-            const pass = document.getElementById('adminPassword').value.trim();
-            if (user === 'admin' && pass === 'admin123') {
-                sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-                syncAdminNavState();
-                closeAdminLogin();
-                openAdminPanel();
-                showToast('Welcome to Admin Panel!');
-            } else {
-                const err = document.getElementById('adminLoginError');
-                err.textContent = 'Invalid credentials. Use admin / admin123';
-                err.classList.remove('hidden');
-            }
-        }
-        function adminLogout() {
-            sessionStorage.removeItem(ADMIN_SESSION_KEY);
-            syncAdminNavState();
-            closeAdminPanel();
-            showToast('Logged out of Admin Panel.');
-        }
-
-        function openAdminPanel() {
-            const modal = document.getElementById('adminPanelModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            renderAdminBookings();
-            renderAdminOffers();
-            renderAdminReels();
-            loadSiteSettingsForm();
-            document.getElementById('topAdGlobalToggle').checked = isTopAdBannerEnabled();
-            document.getElementById('sideAdGlobalToggle').checked = isSideAdEnabled();
-        }
-        function closeAdminPanel() {
-            const modal = document.getElementById('adminPanelModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-        function switchAdminTab(tab, btn) {
-            document.querySelectorAll('.admin-tab-btn').forEach(b => {
-                b.className = 'admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 hover:text-white flex items-center gap-2 transition-all';
+        // Admin Tab 1: Bookings, Payments, Pending Reels & Pending Bills
+        let currentAdminOrderFilter = 'all';
+        function setAdminOrderFilter(filter, btn) {
+            currentAdminOrderFilter = filter;
+            document.querySelectorAll('.order-filter-pill').forEach(b => {
+                b.className = 'order-filter-pill px-3 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 border border-zinc-800 text-zinc-300 hover:border-amber-400/50';
             });
-            btn.className = 'admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-amber-400 text-black flex items-center gap-2 transition-all';
-
-            document.getElementById('adminTabBookings').classList.toggle('hidden', tab !== 'bookings');
-            document.getElementById('adminTabOffers').classList.toggle('hidden', tab !== 'offers');
-            document.getElementById('adminTabReels').classList.toggle('hidden', tab !== 'reels');
-            document.getElementById('adminTabSettings').classList.toggle('hidden', tab !== 'settings');
+            btn.className = 'order-filter-pill px-3 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-black';
+            renderAdminBookings();
         }
-
-        // Admin Tab 1: Bookings
         function renderAdminBookings() {
             const q = (document.getElementById('adminBookingSearch').value || '').toLowerCase();
             const all = getBookings();
             document.getElementById('adminTabBookingsCount').textContent = all.length;
-            const list = all.filter(b =>
-                b.orderId.toLowerCase().includes(q) ||
-                b.name.toLowerCase().includes(q) ||
-                b.phone.toLowerCase().includes(q)
-            );
+
+            // Compute Live KPIs
+            const pendingReelsCount = all.filter(b => b.status !== 'Delivered').length;
+            let totalPaid = 0;
+            let totalPendingBills = 0;
+            const modeCounts = {};
+            all.forEach(b => {
+                const paid = Number(b.paidAmount || 0);
+                const balance = Math.max(0, Number(b.total || 0) - paid);
+                totalPaid += paid;
+                totalPendingBills += balance;
+                const mode = b.paymentMode || 'UPI';
+                modeCounts[mode] = (modeCounts[mode] || 0) + 1;
+            });
+
+            const kOrders = document.getElementById('kpiTotalOrders');
+            const kReels = document.getElementById('kpiPendingReels');
+            const kPaid = document.getElementById('kpiPaidRevenue');
+            const kBills = document.getElementById('kpiPendingBills');
+            const kModes = document.getElementById('kpiPaymentModes');
+            if (kOrders) kOrders.textContent = all.length;
+            if (kReels) kReels.textContent = pendingReelsCount;
+            if (kPaid) kPaid.textContent = `₹${totalPaid.toLocaleString('en-IN')}`;
+            if (kBills) kBills.textContent = `₹${totalPendingBills.toLocaleString('en-IN')}`;
+            if (kModes) {
+                const entries = Object.entries(modeCounts);
+                kModes.innerHTML = entries.length > 0
+                    ? entries.map(([m, c]) => `<div>• ${m.split(' ')[0]}: <strong class="text-white">${c}</strong></div>`).join('')
+                    : 'No orders yet';
+            }
+
+            const list = all.filter(b => {
+                const matchesSearch =
+                    b.orderId.toLowerCase().includes(q) ||
+                    b.name.toLowerCase().includes(q) ||
+                    b.phone.toLowerCase().includes(q) ||
+                    (b.paymentMode || '').toLowerCase().includes(q);
+                if (!matchesSearch) return false;
+                const balance = Math.max(0, Number(b.total || 0) - Number(b.paidAmount || 0));
+                if (currentAdminOrderFilter === 'pending_reels') return b.status !== 'Delivered';
+                if (currentAdminOrderFilter === 'pending_bills') return balance > 0;
+                if (currentAdminOrderFilter === 'paid') return balance === 0;
+                return true;
+            });
+
             const container = document.getElementById('adminBookingsList');
             if (list.length === 0) {
-                container.innerHTML = `<p class="text-sm text-zinc-500 text-center py-8">No bookings yet.</p>`;
+                container.innerHTML = `<p class="text-sm text-zinc-500 text-center py-8">No matching orders found.</p>`;
                 return;
             }
-            container.innerHTML = list.map(b => `
-                <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-2">
-                            <span class="font-mono text-xs font-bold text-amber-400">#${b.orderId}</span>
-                            <span class="text-sm font-bold text-white">${b.name}</span>
-                            <span class="text-xs text-zinc-400">(${b.phone})</span>
+            container.innerHTML = list.map(b => {
+                const paid = Number(b.paidAmount || 0);
+                const balance = Math.max(0, Number(b.total || 0) - paid);
+                const pStatus = balance === 0 ? 'Paid' : (paid > 0 ? 'Partial' : 'Unpaid');
+                const pBadgeCls = pStatus === 'Paid' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : pStatus === 'Partial' ? 'bg-amber-500/20 text-amber-400 border-amber-500/30' : 'bg-red-500/20 text-red-400 border-red-500/30';
+                return `
+                <div class="p-4 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-mono text-xs font-bold text-amber-400">#${b.orderId}</span>
+                                <span class="text-sm font-bold text-white">${b.name}</span>
+                                <span class="text-xs text-zinc-400">(${b.phone})</span>
+                                <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${pBadgeCls}">${pStatus}</span>
+                            </div>
+                            <div class="text-xs text-zinc-300">${b.qty} x ${b.packageName} • Due: ${b.deliveryDate} • Mode: <strong class="text-amber-300">${b.paymentMode || 'UPI'}</strong></div>
+                            ${b.appliedOffer ? `<div class="text-[11px] text-emerald-400">Offer: ${b.appliedOffer} (-₹${b.discount})</div>` : ''}
                         </div>
-                        <div class="text-xs text-zinc-300">${b.qty} x ${b.packageName} • Due: ${b.deliveryDate} • <strong class="text-white">₹${b.total.toLocaleString('en-IN')}</strong></div>
-                        ${b.appliedOffer ? `<div class="text-[11px] text-emerald-400">Offer: ${b.appliedOffer} (-₹${b.discount})</div>` : ''}
+                        <div class="flex items-center gap-2">
+                            <select onchange="updateBookingStatus('${b.orderId}', this.value)" class="bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                                <option value="Pending" ${b.status === 'Pending' ? 'selected' : ''}>Pending Reel</option>
+                                <option value="Confirmed" ${b.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                                <option value="Delivered" ${b.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                            </select>
+                            <button onclick="deleteBooking('${b.orderId}')" class="p-2 rounded-xl bg-zinc-800 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 transition-colors" title="Delete Booking">
+                                <i class="fa-solid fa-trash text-xs"></i>
+                            </button>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <select onchange="updateBookingStatus('${b.orderId}', this.value)" class="bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400">
-                            <option value="Pending" ${b.status === 'Pending' ? 'selected' : ''}>Pending</option>
-                            <option value="Confirmed" ${b.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
-                            <option value="Delivered" ${b.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
-                        </select>
-                        <button onclick="deleteBooking('${b.orderId}')" class="p-2 rounded-xl bg-zinc-800 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 transition-colors" title="Delete Booking">
-                            <i class="fa-solid fa-trash text-xs"></i>
-                        </button>
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-zinc-800 text-xs">
+                        <div class="flex flex-wrap items-center gap-4">
+                            <span class="text-zinc-400">Total Bill: <strong class="text-white">₹${Number(b.total || 0).toLocaleString('en-IN')}</strong></span>
+                            <span class="text-emerald-400">Paid: <strong>₹${paid.toLocaleString('en-IN')}</strong></span>
+                            <span class="${balance > 0 ? 'text-red-400' : 'text-zinc-400'}">Pending Bill: <strong>₹${balance.toLocaleString('en-IN')}</strong></span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input id="paidInput_${b.orderId}" type="number" min="0" value="${paid}" class="w-24 bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none focus:border-amber-400" placeholder="Paid ₹">
+                            <button type="button" onclick="updateBookingPayment('${b.orderId}')" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-black font-bold text-[11px] transition-colors">Save Paid</button>
+                            ${balance > 0 ? `<button type="button" onclick="markBookingFullPaid('${b.orderId}', ${Number(b.total || 0)})" class="px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-400 hover:text-black border border-emerald-500/40 font-bold text-[11px] transition-colors">Mark Paid</button>` : ''}
+                        </div>
                     </div>
                 </div>
-            `).join('');
-        }
-        function updateBookingStatus(orderId, status) {
-            const list = getBookings().map(b => b.orderId === orderId ? { ...b, status } : b);
-            saveBookings(list);
-            showToast(`#${orderId} updated to ${status}`);
+                `;
+            }).join('');
         }
         function deleteBooking(orderId) {
             saveBookings(getBookings().filter(b => b.orderId !== orderId));
@@ -1699,7 +1797,9 @@
                         notes: b.notes,
                         appliedOffer: b.applied_offer,
                         discount: b.discount,
-                        total: b.total
+                        total: b.total,
+                        paidAmount: Number(b.paid_amount || 0),
+                        paymentStatus: b.payment_status || (Number(b.paid_amount || 0) >= Number(b.total || 0) ? 'Paid' : (Number(b.paid_amount || 0) > 0 ? 'Partial' : 'Unpaid'))
                     }));
                     saveBookings(mapped);
                 }
@@ -1763,7 +1863,9 @@
                 notes: document.getElementById('bookNotes').value.trim() || 'None',
                 appliedOffer: activeAppliedOffer ? activeAppliedOffer.code : null,
                 discount: calc.discount,
-                total: calc.total
+                total: calc.total,
+                paidAmount: 0,
+                paymentStatus: 'Unpaid'
             };
 
             const list = getBookings();
@@ -1787,7 +1889,9 @@
                     notes: booking.notes,
                     applied_offer: booking.appliedOffer,
                     discount: booking.discount,
-                    total: booking.total
+                    total: booking.total,
+                    paid_amount: booking.paidAmount,
+                    payment_status: booking.paymentStatus
                 }]);
             }
 
@@ -1854,7 +1958,37 @@
             if (sb) {
                 await sb.from('bookings').update({ status }).eq('order_id', orderId);
             }
+            renderAdminBookings();
             showToast(`#${orderId} updated to ${status}`);
+        }
+
+        async function updateBookingPayment(orderId) {
+            const input = document.getElementById(`paidInput_${orderId}`);
+            const paidAmount = Math.max(0, parseInt(input.value, 10) || 0);
+            let nextStatus = 'Unpaid';
+            const list = getBookings().map(b => {
+                if (b.orderId === orderId) {
+                    nextStatus = paidAmount >= Number(b.total || 0) ? 'Paid' : (paidAmount > 0 ? 'Partial' : 'Unpaid');
+                    return { ...b, paidAmount, paymentStatus: nextStatus };
+                }
+                return b;
+            });
+            saveBookings(list);
+            if (sb) {
+                await sb.from('bookings').update({ paid_amount: paidAmount, payment_status: nextStatus }).eq('order_id', orderId);
+            }
+            renderAdminBookings();
+            showToast(`Payment saved for #${orderId} (${nextStatus})`);
+        }
+
+        async function markBookingFullPaid(orderId, total) {
+            const list = getBookings().map(b => b.orderId === orderId ? { ...b, paidAmount: total, paymentStatus: 'Paid' } : b);
+            saveBookings(list);
+            if (sb) {
+                await sb.from('bookings').update({ paid_amount: total, payment_status: 'Paid' }).eq('order_id', orderId);
+            }
+            renderAdminBookings();
+            showToast(`#${orderId} marked as Paid in Full!`);
         }
 
         async function deleteBooking(orderId) {
