@@ -1975,7 +1975,15 @@
             });
             saveBookings(list);
             if (sb) {
-                await sb.from('bookings').update({ paid_amount: paidAmount, payment_status: nextStatus }).eq('order_id', orderId);
+                const { error } = await sb
+                    .from('bookings')
+                    .update({ paid_amount: paidAmount, payment_status: nextStatus })
+                    .eq('order_id', orderId);
+                if (error) {
+                    console.error('Supabase payment update error:', error);
+                    showToast(`Supabase error: ${error.message}`);
+                    return;
+                }
             }
             renderAdminBookings();
             showToast(`Payment saved for #${orderId} (${nextStatus})`);
@@ -1985,7 +1993,15 @@
             const list = getBookings().map(b => b.orderId === orderId ? { ...b, paidAmount: total, paymentStatus: 'Paid' } : b);
             saveBookings(list);
             if (sb) {
-                await sb.from('bookings').update({ paid_amount: total, payment_status: 'Paid' }).eq('order_id', orderId);
+                const { error } = await sb
+                    .from('bookings')
+                    .update({ paid_amount: total, payment_status: 'Paid' })
+                    .eq('order_id', orderId);
+                if (error) {
+                    console.error('Supabase mark paid error:', error);
+                    showToast(`Supabase error: ${error.message}`);
+                    return;
+                }
             }
             renderAdminBookings();
             showToast(`#${orderId} marked as Paid in Full!`);
