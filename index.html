@@ -68,6 +68,19 @@
         .popular-ring {
             box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5), 0 20px 50px -15px rgba(245, 158, 11, 0.25);
         }
+        /* Top Advertisement Marquee Animation */
+        @keyframes adMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .ad-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: adMarquee 26s linear infinite;
+        }
+        .ad-marquee-track:hover {
+            animation-play-state: paused;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-amber-500 selection:text-black">
@@ -82,7 +95,7 @@
                 </div>
                 <div class="flex flex-col leading-tight">
                     <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white">Sri Varsha <span class="text-amber-400">Digital</span></span>
-                    <span class="text-[10px] sm:text-xs text-zinc-400 tracking-widest uppercase">Reels & Cinema Studio</span>
+                    <span class="text-[10px] sm:text-xs text-zinc-400 tracking-widest uppercase">Studio</span>
                 </div>
             </a>
 
@@ -99,34 +112,35 @@
 
             <!-- CTA & Mobile Menu Controls -->
             <div class="flex items-center gap-3">
+                <button onclick="openAdminEntry()" id="adminNavBtn" class="px-3 sm:px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-amber-400 hover:border-amber-500/40 font-medium text-xs sm:text-sm transition-all flex items-center gap-2">
+                    <i id="adminNavIcon" class="fa-solid fa-user-shield text-xs text-amber-400"></i>
+                    <span id="adminNavLabel" class="hidden sm:inline">Admin Login</span>
+                </button>
                 <button onclick="openLookupDrawer()" class="md:hidden p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-amber-400 transition-colors relative" aria-label="My Bookings">
                     <i class="fa-solid fa-receipt text-sm"></i>
                     <span id="mobileBookingDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>
                 </button>
                 <a href="#book" class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-semibold text-xs sm:text-sm shadow-lg shadow-amber-500/20 hover:brightness-110 active:scale-95 transition-all flex items-center gap-2">
                     <i class="fa-solid fa-bolt"></i>
-                    <span>Book a Reel</span>
+                    <span>Book Now</span>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-44 lg:pb-28 overflow-hidden hero-glow">
-        <!-- Decorative Background Orbs -->
-        <div class="absolute top-20 left-1/4 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <!-- Status Badge -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border-amber-500/30 text-amber-300 text-xs sm:text-sm font-medium mb-6">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <!-- ==================== HERO SECTION (CLEAN FIRST FOLD) ==================== -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden hero-glow">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <!-- Status Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-amber-500/25 text-xs sm:text-sm font-medium text-zinc-200 mb-6 sm:mb-8">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                 <span>Booking Open • 24–48 Hr Express Delivery</span>
             </div>
 
             <!-- Main Headline -->
-            <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white max-w-4xl mx-auto leading-[1.08]">
-                Turn Your Moments Into <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500">Cinematic Reels</span>
+            <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.1] text-white">
+                Turn Your Moments Into<br>
+                <span class="text-amber-400">Cinematic</span> <span class="text-white">Reels</span>
             </h1>
 
             <!-- Tagline -->
@@ -164,6 +178,47 @@
                     <div class="font-display font-bold text-2xl sm:text-3xl text-white">4.9<span class="text-amber-400">★</span></div>
                     <div class="text-xs sm:text-sm text-zinc-400 mt-1">Client Rating</div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OFFERS & ADVERTISEMENT ROW (BELOW HERO) ==================== -->
+    <div id="topAdBannerSection" class="relative z-30 border-y-2 border-amber-500/40 bg-gradient-to-r from-amber-500/20 via-orange-600/15 to-amber-500/20 shadow-[0_0_40px_-10px_rgba(245,158,11,0.35)]">
+        <!-- Auto-Scrolling Promotional Strip -->
+        <div class="overflow-hidden py-3 border-b border-amber-500/25 bg-black/40">
+            <div id="topAdMarqueeTrack" class="ad-marquee-track items-center gap-10 text-xs sm:text-sm font-bold text-amber-300 tracking-wide">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+        <!-- Prominent Featured Advertisement Cards Row -->
+        <div id="topAdCardsContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-display font-bold uppercase tracking-widest text-amber-400">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                    Live Offers & Advertisements
+                </span>
+                <span class="text-[11px] text-zinc-300 hidden sm:inline">Tap any offer to auto-apply in booking</span>
+            </div>
+            <div id="topAdCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated dynamically from active offers/ads with showInTopAd -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SPECIAL OFFERS PUBLIC BANNER ==================== -->
+    <section id="offersSection" class="hidden py-10 sm:py-14 relative border-t border-zinc-900 bg-gradient-to-b from-amber-500/[0.06] to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold uppercase tracking-widest">
+                        <i class="fa-solid fa-fire"></i> Special Offers
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-2">Exclusive Deals & Promo Codes</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-400">Tap any active offer to apply it directly to your booking.</p>
+            </div>
+            <div id="publicOffersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated dynamically from localStorage -->
             </div>
         </div>
     </section>
@@ -444,14 +499,37 @@
                         <textarea id="notesInput" rows="3" placeholder="Any specific clips to highlight, transitions, or color vibe..." class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors resize-none"></textarea>
                     </div>
 
+                    <!-- Apply Special Offer / Promo Code -->
+                    <div class="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="offerSelect" class="text-xs font-semibold text-amber-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-tags"></i> Apply Special Offer / Promo Code
+                            </label>
+                            <span id="appliedOfferBadge" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">Discount Applied</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <select id="offerSelect" onchange="handleOfferDropdownChange()" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                                <option value="">No Offer Selected</option>
+                            </select>
+                            <div class="flex gap-2">
+                                <input id="promoCodeInput" type="text" placeholder="Enter promo code" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white uppercase placeholder-zinc-500 focus:outline-none focus:border-amber-400">
+                                <button type="button" onclick="applyPromoCodeInput()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs shrink-0 transition-colors">
+                                    Apply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Live Price Total & Submit Button -->
                     <div class="pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-5">
                         <div class="text-center sm:text-left">
                             <span class="text-xs text-zinc-400 block">Estimated Total Payable</span>
-                            <div class="flex items-baseline gap-2 justify-center sm:justify-start">
+                            <div class="flex items-baseline gap-2.5 justify-center sm:justify-start">
+                                <span id="liveSubtotalStrike" class="hidden font-display font-semibold text-lg text-zinc-500 line-through">₹1,000</span>
                                 <span id="liveTotalDisplay" class="font-display font-extrabold text-3xl sm:text-4xl text-amber-400">₹1,000</span>
                                 <span id="livePackageSummary" class="text-xs text-zinc-400">1 × Standard Reel</span>
                             </div>
+                            <div id="liveDiscountNote" class="hidden text-xs text-emerald-400 font-medium mt-0.5">You save ₹0</div>
                         </div>
                         <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-bold text-base shadow-xl shadow-amber-500/25 hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
                             <i class="fa-solid fa-check-circle"></i>
@@ -476,6 +554,7 @@
                     <div class="flex justify-between"><span class="text-zinc-400">Category:</span><span id="confirmCategory" class="text-white font-medium">Wedding Reel</span></div>
                     <div class="flex justify-between"><span class="text-zinc-400">Delivery Date:</span><span id="confirmDate" class="text-white font-medium">--</span></div>
                     <div class="flex justify-between"><span class="text-zinc-400">Payment Mode:</span><span id="confirmPayment" class="text-white font-medium">PhonePe</span></div>
+                    <div id="confirmOfferRow" class="hidden flex justify-between"><span class="text-zinc-400">Applied Offer:</span><span id="confirmOffer" class="text-emerald-400 font-medium">--</span></div>
                     <div class="flex justify-between pt-2 border-t border-zinc-800"><span class="text-zinc-300 font-semibold">Total Amount:</span><span id="confirmTotal" class="font-bold text-amber-400 text-base">₹1,000</span></div>
                 </div>
 
@@ -559,6 +638,165 @@
         </div>
     </aside>
 
+    <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="w-full max-w-md glass-card rounded-3xl p-6 sm:p-8 border border-zinc-800 shadow-2xl relative">
+            <button onclick="closeAdminLoginModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center transition-colors" aria-label="Close login modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-black text-lg shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-xl text-white">Admin Login</h3>
+                    <p class="text-xs text-zinc-400">Sri Varsha Digital Management</p>
+                </div>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label for="adminUsername" class="block text-xs font-medium text-zinc-300 mb-1.5">Username</label>
+                    <input id="adminUsername" type="text" required autocomplete="username" placeholder="Enter username" class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors">
+                </div>
+                <div>
+                    <label for="adminPassword" class="block text-xs font-medium text-zinc-300 mb-1.5">Password</label>
+                    <div class="relative">
+                        <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Enter password" class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl pl-4 pr-11 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors">
+                        <button type="button" onclick="toggleAdminPasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-amber-400 p-1 transition-colors" aria-label="Show or hide password">
+                            <i id="adminPasswordEye" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <p id="adminLoginError" class="hidden text-xs text-rose-400 font-medium bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2"></p>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-bold text-sm shadow-lg shadow-amber-500/20 hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Sign In</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN DASHBOARD PANEL ==================== -->
+    <div id="adminPanelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-2 sm:p-6">
+        <div class="w-full max-w-6xl h-[92vh] bg-zinc-950 border border-zinc-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+            <!-- Panel Header -->
+            <div class="p-4 sm:p-6 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-4 bg-zinc-900/40">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-black shadow-lg shadow-amber-500/20">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-white">Sri Varsha <span class="text-amber-400">Digital</span> Admin</h3>
+                        <p class="text-xs text-zinc-400">Manage bookings, special offers & demo reels</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                    <button onclick="closeAdminPanel()" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center transition-colors" aria-label="Close panel">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Tabs -->
+            <div class="px-4 sm:px-6 pt-4 border-b border-zinc-800 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button onclick="switchAdminTab('bookings', this)" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-amber-400 text-black flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-receipt"></i> Bookings
+                    <span id="adminTabBookingsCount" class="px-1.5 py-0.5 rounded-full bg-black/20 text-[10px] font-bold">0</span>
+                </button>
+                <button onclick="switchAdminTab('offers', this)" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 hover:text-white flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-tags"></i> Offers & Ads
+                    <span id="adminTabOffersCount" class="px-1.5 py-0.5 rounded-full bg-zinc-800 text-amber-400 text-[10px] font-bold">0</span>
+                </button>
+                <button onclick="switchAdminTab('reels', this)" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 hover:text-white flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-film"></i> Demo Reels
+                    <span id="adminTabReelsCount" class="px-1.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-bold">0</span>
+                </button>
+            </div>
+                <!-- TAB 2: OFFERS & ADS MANAGEMENT -->
+                <div id="adminTabOffers" class="hidden space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-display font-bold text-base text-white">Offers & Top Advertisement Banner</h4>
+                            <p class="text-xs text-zinc-400">Active offers & ads appear live in the top advertisement row and on the booking page.</p>
+                        </div>
+                        <button onclick="openOfferForm()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-bold text-xs shadow-lg shadow-amber-500/20 hover:brightness-110 flex items-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-plus"></i> Add Offer / Ad
+                        </button>
+                    </div>
+
+                    <!-- Dedicated Top Ad Banner Controls -->
+                    <div class="p-4 rounded-2xl bg-zinc-900/70 border border-amber-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold text-amber-400 flex items-center gap-1.5"><i class="fa-solid fa-bullhorn"></i> Top Advertisement Banner</span>
+                            <p class="text-[11px] text-zinc-400 mt-0.5">Show or hide the very top scrolling advertisement row across Sri Varsha Digital.</p>
+                        </div>
+                        <label class="inline-flex items-center gap-2.5 cursor-pointer bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 shrink-0">
+                            <input id="topAdGlobalToggle" type="checkbox" onchange="toggleGlobalTopAdBanner(this.checked)" checked class="w-4 h-4 accent-amber-400 rounded">
+                            <span class="text-xs font-semibold text-white">Enable Top Ad Row</span>
+                        </label>
+                    </div>
+
+                    <!-- Add / Update Offer Form -->
+                    <form id="adminOfferForm" onsubmit="saveAdminOffer(event)" class="hidden p-5 rounded-2xl bg-zinc-900/80 border border-amber-500/30 space-y-4">
+                        <input type="hidden" id="offerFormId">
+                        <div class="flex items-center justify-between">
+                            <h5 id="offerFormHeading" class="font-display font-semibold text-sm text-amber-400">Create New Offer</h5>
+                            <button type="button" onclick="cancelOfferForm()" class="text-xs text-zinc-400 hover:text-white">Cancel</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Offer Title *</label>
+                                <input id="offerTitleInput" type="text" required placeholder="e.g., Festive Special" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Promo Code *</label>
+                                <input id="offerCodeInput" type="text" required placeholder="e.g., SVD20" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white uppercase focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Discount Type</label>
+                                <select id="offerTypeInput" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                                    <option value="percent">Percentage (%)</option>
+                                    <option value="flat">Flat Amount (₹)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Discount Value *</label>
+                                <input id="offerValueInput" type="number" min="1" required placeholder="e.g., 20 or 300" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                            <div class="sm:col-span-2">
+                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Short Description</label>
+                                <input id="offerDescInput" type="text" placeholder="e.g., Flat ₹300 off on all Wedding & Event Reels" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="flex items-center gap-2.5 cursor-pointer bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2">
+                                    <input id="offerActiveInput" type="checkbox" checked class="w-4 h-4 accent-amber-400 rounded">
+                                    <span class="text-xs font-medium text-zinc-200">Active on Public Page</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 cursor-pointer bg-zinc-950 border border-amber-500/30 rounded-xl px-3.5 py-2">
+                                    <input id="offerTopAdInput" type="checkbox" checked class="w-4 h-4 accent-amber-400 rounded">
+                                    <span class="text-xs font-medium text-amber-300">Feature in Top Ad Row</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs flex items-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-plus"></i> Add Demo Reel
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="adminReelsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification Container -->
     <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-zinc-900 border border-amber-500/40 text-white text-sm font-medium shadow-2xl hidden items-center gap-2.5">
         <i class="fa-solid fa-circle-check text-amber-400"></i>
@@ -567,8 +805,8 @@
 
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
-        // Sample Demo Reels Data (Using reliable, fast-loading sample MP4 videos)
-        const DEMO_REELS = [
+        // Default Demo Reels Data
+        const DEFAULT_DEMO_REELS = [
             {
                 id: 1,
                 title: "Royal Wedding Teaser",
@@ -612,15 +850,252 @@
         ];
 
         const STORAGE_KEY = 'sri_varsha_digital_bookings';
+        const OFFERS_KEY = 'sri_varsha_digital_offers';
+        const REELS_KEY = 'sri_varsha_digital_reels';
+        const ADMIN_SESSION_KEY = 'sri_varsha_digital_admin_session';
+        const TOP_AD_ENABLED_KEY = 'sri_varsha_digital_top_ad_enabled';
+
+        // Pre-populated Default Promotional Offers (shown immediately on first load)
+        const DEFAULT_OFFERS = [
+            {
+                id: 'offer-svd10',
+                title: 'First Reel Offer: 10% OFF',
+                code: 'SVD10',
+                type: 'percent',
+                value: 10,
+                description: 'Instant 10% discount on your very first reel booking.',
+                active: true,
+                showInTopAd: true
+            },
+            {
+                id: 'offer-bundle500',
+                title: 'Event Reels Bundle: ₹500 OFF',
+                code: 'BUNDLE500',
+                type: 'flat',
+                value: 500,
+                description: 'Flat ₹500 off on the 3-Reel Event Bundle package.',
+                active: true,
+                showInTopAd: true
+            },
+            {
+                id: 'offer-speed200',
+                title: 'Speed Ramp Reel: ₹200 OFF',
+                code: 'SPEED200',
+                type: 'flat',
+                value: 200,
+                description: 'Flat ₹200 off on Cinematic Speed Ramp Reel bookings.',
+                active: true,
+                showInTopAd: true
+            }
+        ];
+
+        let DEMO_REELS = [];
         let activeModalCategory = '';
+        let appliedOfferId = '';
+
+        function getDemoReels() {
+            try {
+                const stored = JSON.parse(localStorage.getItem(REELS_KEY));
+                if (Array.isArray(stored) && stored.length > 0) return stored;
+            } catch {}
+            return [...DEFAULT_DEMO_REELS];
+        }
+
+        function saveDemoReels(reels) {
+            DEMO_REELS = reels;
+            localStorage.setItem(REELS_KEY, JSON.stringify(reels));
+        }
+
+        function getOffers() {
+            try {
+                const raw = localStorage.getItem(OFFERS_KEY);
+                if (raw === null) {
+                    localStorage.setItem(OFFERS_KEY, JSON.stringify(DEFAULT_OFFERS));
+                    return [...DEFAULT_OFFERS];
+                }
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [...DEFAULT_OFFERS];
+            } catch {
+                return [...DEFAULT_OFFERS];
+            }
+        }
 
         // Initialize app on load
         window.addEventListener('DOMContentLoaded', () => {
+            DEMO_REELS = getDemoReels();
             renderDemoGrid(DEMO_REELS);
+            renderTopAdBanner();
+            renderPublicOffers();
+            populateOfferDropdown();
             setDefaultDeliveryDate();
             updatePriceCalculation();
             updateBookingBadge();
+            syncAdminNavState();
+            const toggleEl = document.getElementById('topAdGlobalToggle');
+            if (toggleEl) toggleEl.checked = isTopAdBannerEnabled();
         });
+
+        function isTopAdBannerEnabled() {
+            const val = localStorage.getItem(TOP_AD_ENABLED_KEY);
+            return val === null ? true : val === 'true';
+        }
+
+        function toggleGlobalTopAdBanner(enabled) {
+            localStorage.setItem(TOP_AD_ENABLED_KEY, enabled ? 'true' : 'false');
+            renderTopAdBanner();
+            showToast(enabled ? 'Top Advertisement Row enabled' : 'Top Advertisement Row hidden');
+        }
+
+        function renderTopAdBanner() {
+            const section = document.getElementById('topAdBannerSection');
+            const track = document.getElementById('topAdMarqueeTrack');
+            const cardsContainer = document.getElementById('topAdCardsContainer');
+            const cardsGrid = document.getElementById('topAdCardsGrid');
+            if (!section || !track) return;
+
+            if (!isTopAdBannerEnabled()) {
+                section.classList.add('hidden');
+                return;
+            }
+            section.classList.remove('hidden');
+
+            const featuredAds = getOffers().filter(o => o.active && o.showInTopAd !== false);
+
+            // Marquee items (falls back to default Sri Varsha Digital promo announcements if no offers exist)
+            const marqueeItems = featuredAds.length > 0
+                ? featuredAds.map(o => {
+                    const badge = o.type === 'percent' ? `${o.value}% OFF` : `₹${o.value} OFF`;
+                    return `<button onclick="applyOfferFromBanner('${o.id}')" class="inline-flex items-center gap-2 hover:text-white transition-colors whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-full bg-amber-400 text-black text-[10px] font-extrabold uppercase">${badge}</span>
+                        <span>${o.title}</span>
+                        <span class="font-mono text-white/90 bg-black/40 border border-amber-500/40 px-1.5 py-0.5 rounded text-[10px]">${o.code}</span>
+                    </button>`;
+                })
+                : [
+                    `<span class="inline-flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-fire text-orange-400"></i> Sri Varsha Digital • 24–48 Hr Express Reels Delivery</span>`,
+                    `<span class="inline-flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-star text-amber-400"></i> Cinematic Speed Ramp Reels starting at ₹1,500</span>`,
+                    `<span class="inline-flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-layer-group text-amber-400"></i> Event Reels Bundle (3 Reels) — ₹3,500 Only</span>`
+                ];
+
+            // Duplicate track for seamless infinite marquee scroll
+            const rowHtml = marqueeItems.join('<span class="text-amber-500/40">•</span>');
+            track.innerHTML = `${rowHtml}<span class="text-amber-500/40">•</span>${rowHtml}`;
+
+            // Featured Advertisement Cards Row below marquee when active ads exist
+            if (featuredAds.length > 0) {
+                cardsContainer.classList.remove('hidden');
+                cardsGrid.innerHTML = featuredAds.map(o => {
+                    const badge = o.type === 'percent' ? `${o.value}% OFF` : `₹${o.value} OFF`;
+                    return `
+                        <div class="relative overflow-hidden rounded-2xl p-4 bg-zinc-950/95 border border-amber-400/50 shadow-[0_0_25px_-8px_rgba(245,158,11,0.45)] hover:border-amber-300 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-black text-xs font-extrabold uppercase tracking-wide shadow-md shadow-amber-500/30">${badge}</span>
+                                <span class="font-mono text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-500/40 px-2.5 py-1 rounded-lg">${o.code}</span>
+                            </div>
+                            <div class="leading-snug">
+                                <div class="font-display font-bold text-base text-white">${o.title}</div>
+                                <div class="text-xs text-zinc-400 mt-0.5">${o.description || 'Limited time offer'}</div>
+                            </div>
+                            <button onclick="applyOfferFromBanner('${o.id}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-black font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20 transition-all">
+                                <i class="fa-solid fa-bolt"></i> Apply Offer • ${o.code}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                cardsContainer.classList.add('hidden');
+            }
+        }
+
+        function saveOffers(offers) {
+            localStorage.setItem(OFFERS_KEY, JSON.stringify(offers));
+        }
+
+        function renderPublicOffers() {
+            const section = document.getElementById('offersSection');
+            const grid = document.getElementById('publicOffersGrid');
+            const activeOffers = getOffers().filter(o => o.active);
+
+            if (activeOffers.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            grid.innerHTML = activeOffers.map(offer => {
+                const badgeText = offer.type === 'percent' ? `${offer.value}% OFF` : `₹${offer.value} OFF`;
+                return `
+                    <div class="glass-card rounded-2xl p-5 border border-amber-500/30 hover:border-amber-400 transition-all flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-black text-xs font-extrabold tracking-wide">
+                                    ${badgeText}
+                                </span>
+                                <span class="font-mono text-xs font-bold text-amber-300 bg-zinc-900 border border-zinc-700 px-2.5 py-1 rounded-lg">
+                                    ${offer.code}
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white mt-3">${offer.title}</h3>
+                            ${offer.description ? `<p class="text-xs text-zinc-400 mt-1">${offer.description}</p>` : ''}
+                        </div>
+                        <button onclick="applyOfferFromBanner('${offer.id}')" class="w-full py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-500/30 font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-tag"></i> Apply Offer & Book
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function populateOfferDropdown() {
+            const select = document.getElementById('offerSelect');
+            const activeOffers = getOffers().filter(o => o.active);
+            const currentVal = appliedOfferId;
+            select.innerHTML = `<option value="">No Offer Selected</option>` + activeOffers.map(o => {
+                const label = o.type === 'percent' ? `${o.value}% OFF` : `₹${o.value} OFF`;
+                return `<option value="${o.id}">${o.title} (${o.code}) — ${label}</option>`;
+            }).join('');
+            if (activeOffers.some(o => o.id === currentVal)) {
+                select.value = currentVal;
+            } else {
+                appliedOfferId = '';
+            }
+        }
+
+        function applyOfferFromBanner(id) {
+            appliedOfferId = id;
+            const offer = getOffers().find(o => o.id === id);
+            document.getElementById('offerSelect').value = id;
+            document.getElementById('promoCodeInput').value = offer ? offer.code : '';
+            updatePriceCalculation();
+            showToast(offer ? `Offer "${offer.code}" applied!` : 'Offer applied!');
+            document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleOfferDropdownChange() {
+            appliedOfferId = document.getElementById('offerSelect').value;
+            const offer = getOffers().find(o => o.id === appliedOfferId);
+            document.getElementById('promoCodeInput').value = offer ? offer.code : '';
+            updatePriceCalculation();
+        }
+
+        function applyPromoCodeInput() {
+            const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+            if (!code) {
+                appliedOfferId = '';
+                document.getElementById('offerSelect').value = '';
+                updatePriceCalculation();
+                return;
+            }
+            const match = getOffers().find(o => o.active && o.code.toUpperCase() === code);
+            if (!match) {
+                showToast('Invalid or inactive promo code.');
+                return;
+            }
+            appliedOfferId = match.id;
+            document.getElementById('offerSelect').value = match.id;
+            updatePriceCalculation();
+            showToast(`Promo code ${match.code} applied!`);
+        }
 
         // Set default delivery date to 2 days from today
         function setDefaultDeliveryDate() {
@@ -829,9 +1304,34 @@
             const unitPrice = parseInt(option.dataset.price, 10);
             const name = option.dataset.name;
             const qty = Math.max(1, parseInt(document.getElementById('quantityInput').value, 10) || 1);
-            const total = unitPrice * qty;
+            const subtotal = unitPrice * qty;
 
-            document.getElementById('liveTotalDisplay').textContent = `₹${total.toLocaleString('en-IN')}`;
+            let discount = 0;
+            const offer = getOffers().find(o => o.active && o.id === appliedOfferId);
+            if (offer) {
+                discount = offer.type === 'percent'
+                    ? Math.round((subtotal * Number(offer.value)) / 100)
+                    : Math.min(subtotal, Number(offer.value));
+            }
+            const finalTotal = Math.max(0, subtotal - discount);
+
+            const strikeEl = document.getElementById('liveSubtotalStrike');
+            const discountNote = document.getElementById('liveDiscountNote');
+            const badgeEl = document.getElementById('appliedOfferBadge');
+
+            if (discount > 0 && offer) {
+                strikeEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+                strikeEl.classList.remove('hidden');
+                discountNote.textContent = `You save ₹${discount.toLocaleString('en-IN')} with ${offer.code}`;
+                discountNote.classList.remove('hidden');
+                badgeEl.classList.remove('hidden');
+            } else {
+                strikeEl.classList.add('hidden');
+                discountNote.classList.add('hidden');
+                badgeEl.classList.add('hidden');
+            }
+
+            document.getElementById('liveTotalDisplay').textContent = `₹${finalTotal.toLocaleString('en-IN')}`;
             document.getElementById('livePackageSummary').textContent = `${qty} × ${name}`;
         }
 
@@ -858,7 +1358,15 @@
             const option = select.options[select.selectedIndex];
             const qty = Math.max(1, parseInt(document.getElementById('quantityInput').value, 10) || 1);
             const unitPrice = parseInt(option.dataset.price, 10);
-            const total = unitPrice * qty;
+            const subtotal = unitPrice * qty;
+            const offer = getOffers().find(o => o.active && o.id === appliedOfferId);
+            let discount = 0;
+            if (offer) {
+                discount = offer.type === 'percent'
+                    ? Math.round((subtotal * Number(offer.value)) / 100)
+                    : Math.min(subtotal, Number(offer.value));
+            }
+            const total = Math.max(0, subtotal - discount);
             const paymentMode = document.querySelector('input[name="paymentMode"]:checked').value;
             const orderId = `SVD-${Math.floor(100000 + Math.random() * 900000)}`;
 
@@ -869,7 +1377,11 @@
                 phone: document.getElementById('phoneNumber').value.trim(),
                 packageName: option.dataset.name,
                 qty,
+                subtotal,
+                discount,
+                appliedOffer: offer ? `${offer.title} (${offer.code})` : '',
                 total,
+                status: 'Pending',
                 category: document.getElementById('reelCategory').value,
                 deliveryDate: document.getElementById('deliveryDate').value,
                 song: document.getElementById('songInput').value.trim() || 'Not specified',
@@ -892,10 +1404,18 @@
             document.getElementById('confirmCategory').textContent = booking.category;
             document.getElementById('confirmDate').textContent = booking.deliveryDate;
             document.getElementById('confirmPayment').textContent = booking.paymentMode;
+            const confirmOfferRow = document.getElementById('confirmOfferRow');
+            if (booking.appliedOffer) {
+                document.getElementById('confirmOffer').textContent = `${booking.appliedOffer} (-₹${booking.discount})`;
+                confirmOfferRow.classList.remove('hidden');
+            } else {
+                confirmOfferRow.classList.add('hidden');
+            }
             document.getElementById('confirmTotal').textContent = `₹${booking.total.toLocaleString('en-IN')}`;
 
             // Build WhatsApp Pre-filled Message
-            const msg = `Hi Sri Varsha Digital! 🎬%0A%0A*New Reel Booking Confirmed*%0A*Order ID:* #${booking.orderId}%0A*Name:* ${booking.name}%0A*Phone:* ${booking.phone}%0A*Package:* ${booking.qty} x ${booking.packageName}%0A*Category:* ${booking.category}%0A*Song / Theme:* ${booking.song}%0A*Title:* ${booking.title}%0A*Delivery Date:* ${booking.deliveryDate}%0A*Footage Link:* ${booking.footageLink}%0A*Payment:* ${booking.paymentMode}%0A*Total:* ₹${booking.total}%0A*Notes:* ${booking.notes}`;
+            const offerMsg = booking.appliedOffer ? `%0A*Offer Applied:* ${booking.appliedOffer} (-₹${booking.discount})` : '';
+            const msg = `Hi Sri Varsha Digital! 🎬%0A%0A*New Reel Booking Confirmed*%0A*Order ID:* #${booking.orderId}%0A*Name:* ${booking.name}%0A*Phone:* ${booking.phone}%0A*Package:* ${booking.qty} x ${booking.packageName}%0A*Category:* ${booking.category}%0A*Song / Theme:* ${booking.song}%0A*Title:* ${booking.title}%0A*Delivery Date:* ${booking.deliveryDate}%0A*Footage Link:* ${booking.footageLink}%0A*Payment:* ${booking.paymentMode}${offerMsg}%0A*Total:* ₹${booking.total}%0A*Notes:* ${booking.notes}`;
             document.getElementById('whatsappSendBtn').href = `https://wa.me/?text=${msg}`;
 
             // Switch view
@@ -906,6 +1426,7 @@
         }
 
         function resetBookingForm() {
+            appliedOfferId = '';
             document.getElementById('bookingForm').reset();
             setDefaultDeliveryDate();
             updatePriceCalculation();
@@ -998,6 +1519,2196 @@
                 toast.classList.add('hidden');
                 toast.classList.remove('flex');
             }, 2600);
+        }
+
+        // ==================== ADMIN AUTH & DASHBOARD LOGIC ====================
+        function isAdminLoggedIn() {
+            return localStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+        }
+
+        function syncAdminNavState() {
+            const label = document.getElementById('adminNavLabel');
+            const icon = document.getElementById('adminNavIcon');
+            if (isAdminLoggedIn()) {
+                label.textContent = 'Admin Panel';
+                icon.className = 'fa-solid fa-gauge-high text-xs text-emerald-400';
+            } else {
+                label.textContent = 'Admin Login';
+                icon.className = 'fa-solid fa-user-shield text-xs text-amber-400';
+            }
+        }
+
+        function openAdminEntry() {
+            if (isAdminLoggedIn()) {
+                openAdminPanel();
+            } else {
+                const modal = document.getElementById('adminLoginModal');
+                document.getElementById('adminLoginError').classList.add('hidden');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('adminLoginModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleAdminPasswordVisibility() {
+            const input = document.getElementById('adminPassword');
+            const eye = document.getElementById('adminPasswordEye');
+            if (input.type === 'password') {
+                input.type = 'text';
+                eye.className = 'fa-regular fa-eye-slash';
+            } else {
+                input.type = 'password';
+                eye.className = 'fa-regular fa-eye';
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUsername').value.trim();
+            const pass = document.getElementById('adminPassword').value;
+            const errEl = document.getElementById('adminLoginError');
+
+            if (user === 'admin' && pass === 'svd2026') {
+                localStorage.setItem(ADMIN_SESSION_KEY, 'true');
+                errEl.classList.add('hidden');
+                document.getElementById('adminPassword').value = '';
+                closeAdminLoginModal();
+                syncAdminNavState();
+                openAdminPanel();
+                showToast('Welcome to Sri Varsha Digital Admin');
+            } else {
+                errEl.textContent = 'Invalid username or password.';
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        function handleAdminLogout() {
+            localStorage.removeItem(ADMIN_SESSION_KEY);
+            syncAdminNavState();
+            closeAdminPanel();
+            showToast('Logged out successfully');
+        }
+
+        function openAdminPanel() {
+            const modal = document.getElementById('adminPanelModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderAdminBookings();
+            renderAdminOffers();
+            renderAdminReels();
+        }
+
+        function closeAdminPanel() {
+            const modal = document.getElementById('adminPanelModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchAdminTab(tab, btn) {
+            document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                b.classList.remove('bg-amber-400', 'text-black', 'font-semibold');
+                b.classList.add('bg-zinc-900', 'text-zinc-300', 'font-medium');
+            });
+            btn.classList.add('bg-amber-400', 'text-black', 'font-semibold');
+            btn.classList.remove('bg-zinc-900', 'text-zinc-300', 'font-medium');
+
+            document.getElementById('adminTabBookings').classList.toggle('hidden', tab !== 'bookings');
+            document.getElementById('adminTabOffers').classList.toggle('hidden', tab !== 'offers');
+            document.getElementById('adminTabReels').classList.toggle('hidden', tab !== 'reels');
+        }
+
+        // ---- Admin Bookings Tab ----
+        function renderAdminBookings() {
+            const query = (document.getElementById('adminBookingSearch').value || '').trim().toLowerCase();
+            const allBookings = getBookings();
+            document.getElementById('adminTabBookingsCount').textContent = allBookings.length;
+
+            const filtered = allBookings.filter(b =>
+                b.orderId.toLowerCase().includes(query) ||
+                b.name.toLowerCase().includes(query) ||
+                b.phone.toLowerCase().includes(query)
+            );
+            const list = document.getElementById('adminBookingsList');
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800 text-center text-sm text-zinc-400">No bookings found.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(b => `
+                <div class="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono font-bold text-xs text-amber-400">#${b.orderId}</span>
+                            <span class="text-sm font-semibold text-white">${b.name}</span>
+                            <span class="text-xs text-zinc-400">• ${b.phone}</span>
+                        </div>
+                        <div class="text-xs text-zinc-300">
+                            ${b.qty} × ${b.packageName} <span class="text-zinc-500">(${b.category})</span>
+                            ${b.appliedOffer ? `<span class="ml-2 text-emerald-400 font-medium">[${b.appliedOffer}]</span>` : ''}
+                        </div>
+                        <div class="text-[11px] text-zinc-500">
+                            Delivery: ${b.deliveryDate} • Payment: ${b.paymentMode} • Total: <strong class="text-amber-400">₹${b.total.toLocaleString('en-IN')}</strong>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <select onchange="updateBookingStatus('${b.orderId}', this.value)" class="bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-amber-400">
+                            <option value="Pending" ${(b.status || 'Pending') === 'Pending' ? 'selected' : ''}>Pending</option>
+                            <option value="Confirmed" ${b.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                            <option value="Delivered" ${b.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                        </select>
+                        <button onclick="deleteAdminBooking('${b.orderId}')" class="w-9 h-9 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white flex items-center justify-center text-xs transition-colors" title="Remove booking">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateBookingStatus(orderId, status) {
+            const bookings = getBookings().map(b => b.orderId === orderId ? { ...b, status } : b);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+            showToast(`Order #${orderId} marked ${status}`);
+        }
+
+        function deleteAdminBooking(orderId) {
+            const bookings = getBookings().filter(b => b.orderId !== orderId);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+            updateBookingBadge();
+            renderAdminBookings();
+            showToast(`Order #${orderId} removed`);
+        }
+
+        // ---- Admin Offers Tab ----
+        function openOfferForm(offerId = '') {
+            const form = document.getElementById('adminOfferForm');
+            form.classList.remove('hidden');
+            if (offerId) {
+                const offer = getOffers().find(o => o.id === offerId);
+                if (!offer) return;
+                document.getElementById('offerFormHeading').textContent = 'Update Offer';
+                document.getElementById('offerFormId').value = offer.id;
+                document.getElementById('offerTitleInput').value = offer.title;
+                document.getElementById('offerCodeInput').value = offer.code;
+                document.getElementById('offerTypeInput').value = offer.type;
+                document.getElementById('offerValueInput').value = offer.value;
+                document.getElementById('offerDescInput').value = offer.description || '';
+                document.getElementById('offerActiveInput').checked = !!offer.active;
+                document.getElementById('offerTopAdInput').checked = offer.showInTopAd !== false;
+            } else {
+                document.getElementById('offerFormHeading').textContent = 'Create New Offer / Ad';
+                form.reset();
+                document.getElementById('offerFormId').value = '';
+                document.getElementById('offerActiveInput').checked = true;
+                document.getElementById('offerTopAdInput').checked = true;
+            }
+        }
+
+        function cancelOfferForm() {
+            document.getElementById('adminOfferForm').classList.add('hidden');
+        }
+
+        function saveAdminOffer(e) {
+            e.preventDefault();
+            const id = document.getElementById('offerFormId').value || `offer-${Date.now()}`;
+            const newOffer = {
+                id,
+                title: document.getElementById('offerTitleInput').value.trim(),
+                code: document.getElementById('offerCodeInput').value.trim().toUpperCase(),
+                type: document.getElementById('offerTypeInput').value,
+                value: Math.max(1, parseInt(document.getElementById('offerValueInput').value, 10) || 1),
+                description: document.getElementById('offerDescInput').value.trim(),
+                active: document.getElementById('offerActiveInput').checked,
+                showInTopAd: document.getElementById('offerTopAdInput').checked
+            };
+
+            const offers = getOffers();
+            const idx = offers.findIndex(o => o.id === id);
+            if (idx >= 0) offers[idx] = newOffer;
+            else offers.unshift(newOffer);
+
+            saveOffers(offers);
+            cancelOfferForm();
+            renderAdminOffers();
+            renderTopAdBanner();
+            renderPublicOffers();
+            populateOfferDropdown();
+            updatePriceCalculation();
+            showToast(`Offer "${newOffer.code}" saved!`);
+        }
+
+        function toggleOfferActive(id) {
+            const offers = getOffers().map(o => o.id === id ? { ...o, active: !o.active } : o);
+            saveOffers(offers);
+            renderAdminOffers();
+            renderTopAdBanner();
+            renderPublicOffers();
+            populateOfferDropdown();
+            updatePriceCalculation();
+        }
+
+        function deleteAdminOffer(id) {
+            const offers = getOffers().filter(o => o.id !== id);
+            saveOffers(offers);
+            if (appliedOfferId === id) appliedOfferId = '';
+            renderAdminOffers();
+            renderTopAdBanner();
+            renderPublicOffers();
+            populateOfferDropdown();
+            updatePriceCalculation();
+            showToast('Offer deleted');
+        }
+
+        function renderAdminOffers() {
+            const offers = getOffers();
+            document.getElementById('adminTabOffersCount').textContent = offers.length;
+            const list = document.getElementById('adminOffersList');
+            if (offers.length === 0) {
+                list.innerHTML = `<div class="md:col-span-2 p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800 text-center text-sm text-zinc-400">No offers added yet. Click <strong class="text-amber-400">+ Add Offer</strong> above to publish a live offer.</div>`;
+                return;
+            }
+
+            list.innerHTML = offers.map(o => `
+                <div class="p-4 rounded-2xl bg-zinc-900/70 border ${o.active ? 'border-amber-500/30' : 'border-zinc-800 opacity-70'} space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-black text-[11px] font-bold">
+                                    ${o.type === 'percent' ? `${o.value}% OFF` : `₹${o.value} OFF`}
+                                </span>
+                                <span class="font-mono text-xs text-amber-300 font-semibold">${o.code}</span>
+                            </div>
+                            <h5 class="font-display font-bold text-sm text-white mt-2">${o.title}</h5>
+                            ${o.description ? `<p class="text-xs text-zinc-400 mt-0.5">${o.description}</p>` : ''}
+                        </div>
+                        <button onclick="toggleOfferActive('${o.id}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${o.active ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-zinc-800 text-zinc-400 border border-zinc-700'}">
+                            ${o.active ? 'Active' : 'Inactive'}
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800/80">
+                        <button onclick="openOfferForm('${o.id}')" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition-colors">
+                            Update
+                        </button>
+                        <button onclick="deleteAdminOffer('${o.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white text-xs font-semibold transition-colors">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ---- Admin Demo Reels Tab ----
+        function addAdminDemoReel(e) {
+            e.preventDefault();
+            const reels = getDemoReels();
+            const newReel = {
+                id: Date.now(),
+                title: document.getElementById('newReelTitle').value.trim(),
+                category: document.getElementById('newReelCategory').value,
+                duration: "0:30",
+                price: parseInt(document.getElementById('newReelPrice').value, 10) || 1500,
+                badge: "New",
+                videoUrl: document.getElementById('newReelUrl').value.trim(),
+                poster: "https://placehold.co/450x800/18181b/f59e0b?text=Sri+Varsha+Digital"
+            };
+            reels.unshift(newReel);
+            saveDemoReels(reels);
+            e.target.reset();
+            renderAdminReels();
+            renderDemoGrid(DEMO_REELS);
+            showToast('Demo reel added to showcase!');
+        }
+
+        function deleteAdminDemoReel(id) {
+            const reels = getDemoReels().filter(r => r.id !== id);
+            saveDemoReels(reels);
+            renderAdminReels();
+            renderDemoGrid(DEMO_REELS);
+            showToast('Demo reel removed');
+        }
+
+        function renderAdminReels() {
+            const reels = getDemoReels();
+            document.getElementById('adminTabReelsCount').textContent = reels.length;
+            const list = document.getElementById('adminReelsList');
+            list.innerHTML = reels.map(r => `
+                <div class="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">${r.category}</span>
+                            <span class="text-xs font-semibold text-white">₹${r.price}</span>
+                        </div>
+                        <h5 class="font-display font-semibold text-sm text-white mt-1 truncate">${r.title}</h5>
+                        <p class="text-[11px] text-zinc-500 truncate mt-1">${r.videoUrl}</p>
+                    </div>
+                    <button onclick="deleteAdminDemoReel(${r.id})" class="w-full py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white text-xs font-semibold transition-colors">
+                        Remove Reel
+                    </button>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
+```
+
+On Fri, Dec 25, 2026, 7:23 PM M.Rajkumar <m.rajkuma143@gmail.com> wrote:
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Varsha Digital | Cinematic Reels Booking</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#09090B',
+                        charcoal: '#121216',
+                        amberGlow: '#F59E0B',
+                        goldAccent: '#FBBF24',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar & Glassmorphism Utilities */
+        body {
+            background-color: #09090B;
+            color: #F4F4F5;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-nav {
+            background: rgba(9, 9, 11, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.16) 0%, rgba(99, 102, 241, 0.08) 40%, rgba(9, 9, 11, 0) 72%);
+        }
+        .reel-aspect {
+            aspect-ratio: 9 / 16;
+        }
+        /* Hide scrollbar on horizontal filter pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Subtle animated gradient border for popular package */
+        .popular-ring {
+            box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5), 0 20px 50px -15px rgba(245, 158, 11, 0.25);
+        }
+        /* Top Advertisement Marquee Animation */
+        @keyframes adMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .ad-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: adMarquee 26s linear infinite;
+        }
+        .ad-marquee-track:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-black shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-clapperboard text-lg"></i>
+                </div>
+                <div class="flex flex-col leading-tight">
+                    <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white">Sri Varsha <span class="text-amber-400">Digital</span></span>
+                    <span class="text-[10px] sm:text-xs text-zinc-400 tracking-widest uppercase">Studio</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                <a href="#demos" class="hover:text-amber-400 transition-colors">Demos</a>
+                <a href="#packages" class="hover:text-amber-400 transition-colors">Packages</a>
+                <a href="#book" class="hover:text-amber-400 transition-colors">Book Now</a>
+                <button onclick="openLookupDrawer()" class="hover:text-amber-400 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass text-xs"></i> My Bookings
+                    <span id="navBookingCount" class="hidden ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-amber-500 text-black rounded-full">0</span>
+                </button>
+            </nav>
+
+            <!-- CTA & Mobile Menu Controls -->
+            <div class="flex items-center gap-3">
+                <button onclick="openAdminEntry()" id="adminNavBtn" class="px-3 sm:px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-amber-400 hover:border-amber-500/40 font-medium text-xs sm:text-sm transition-all flex items-center gap-2">
+                    <i id="adminNavIcon" class="fa-solid fa-user-shield text-xs text-amber-400"></i>
+                    <span id="adminNavLabel" class="hidden sm:inline">Admin Login</span>
+                </button>
+                <button onclick="openLookupDrawer()" class="md:hidden p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-amber-400 transition-colors relative" aria-label="My Bookings">
+                    <i class="fa-solid fa-receipt text-sm"></i>
+                    <span id="mobileBookingDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400"></span>
+                </button>
+                <a href="#book" class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-semibold text-xs sm:text-sm shadow-lg shadow-amber-500/20 hover:brightness-110 active:scale-95 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Book Now</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION (CLEAN FIRST FOLD) ==================== -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden hero-glow">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <!-- Status Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-amber-500/25 text-xs sm:text-sm font-medium text-zinc-200 mb-6 sm:mb-8">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                <span>Booking Open • 24–48 Hr Express Delivery</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.1] text-white">
+                Turn Your Moments Into<br>
+                <span class="text-amber-400">Cinematic</span> <span class="text-white">Reels</span>
+            </h1>
+
+            <!-- Tagline -->
+            <p class="mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+                Beat-synced transitions, rich color grading, and trending speed ramps crafted for weddings, birthdays, events & creators by <strong class="text-zinc-200 font-medium">Sri Varsha Digital</strong>.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#demos" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl glass-card hover:bg-zinc-800/80 text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] border border-zinc-700/80">
+                    <i class="fa-solid fa-play text-amber-400"></i>
+                    <span>Watch Demos</span>
+                </a>
+                <a href="#book" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-bold text-sm sm:text-base shadow-xl shadow-amber-500/25 hover:brightness-110 flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02]">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Book Your Reel • ₹1,000</span>
+                </a>
+            </div>
+
+            <!-- Stats Strip -->
+            <div class="mt-14 sm:mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-white">500<span class="text-amber-400">+</span></div>
+                    <div class="text-xs sm:text-sm text-zinc-400 mt-1">Reels Delivered</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-white">4K<span class="text-amber-400"> HDR</span></div>
+                    <div class="text-xs sm:text-sm text-zinc-400 mt-1">Crisp Export Quality</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-white">24<span class="text-amber-400">h</span></div>
+                    <div class="text-xs sm:text-sm text-zinc-400 mt-1">Fast Turnaround</div>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-5 text-center">
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-white">4.9<span class="text-amber-400">★</span></div>
+                    <div class="text-xs sm:text-sm text-zinc-400 mt-1">Client Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== OFFERS & ADVERTISEMENT ROW (BELOW HERO) ==================== -->
+    <div id="topAdBannerSection" class="relative z-30 border-y-2 border-amber-500/40 bg-gradient-to-r from-amber-500/20 via-orange-600/15 to-amber-500/20 shadow-[0_0_40px_-10px_rgba(245,158,11,0.35)]">
+        <!-- Auto-Scrolling Promotional Strip -->
+        <div class="overflow-hidden py-3 border-b border-amber-500/25 bg-black/40">
+            <div id="topAdMarqueeTrack" class="ad-marquee-track items-center gap-10 text-xs sm:text-sm font-bold text-amber-300 tracking-wide">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+        <!-- Prominent Featured Advertisement Cards Row -->
+        <div id="topAdCardsContainer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-display font-bold uppercase tracking-widest text-amber-400">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                    Live Offers & Advertisements
+                </span>
+                <span class="text-[11px] text-zinc-300 hidden sm:inline">Tap any offer to auto-apply in booking</span>
+            </div>
+            <div id="topAdCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated dynamically from active offers/ads with showInTopAd -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SPECIAL OFFERS PUBLIC BANNER ==================== -->
+    <section id="offersSection" class="hidden py-10 sm:py-14 relative border-t border-zinc-900 bg-gradient-to-b from-amber-500/[0.06] to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-bold uppercase tracking-widest">
+                        <i class="fa-solid fa-fire"></i> Special Offers
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-2">Exclusive Deals & Promo Codes</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-400">Tap any active offer to apply it directly to your booking.</p>
+            </div>
+            <div id="publicOffersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated dynamically from localStorage -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DEMO VIDEO SHOWCASE ==================== -->
+    <section id="demos" class="py-16 sm:py-24 relative border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-amber-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">Portfolio Showcase</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Playable Demo Reels</h2>
+                    <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-xl">Tap any reel to play inline or expand fullscreen. You can also test your own video URL inside the player modal.</p>
+                </div>
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filterContainer">
+                    <button onclick="filterDemos('all', this)" class="filter-btn active whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-black transition-all">All</button>
+                    <button onclick="filterDemos('Wedding', this)" class="filter-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-zinc-300 hover:text-white transition-all">Wedding</button>
+                    <button onclick="filterDemos('Pre-Birthday', this)" class="filter-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-zinc-300 hover:text-white transition-all">Pre-Birthday</button>
+                    <button onclick="filterDemos('Speed Ramp', this)" class="filter-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-zinc-300 hover:text-white transition-all">Speed Ramp</button>
+                    <button onclick="filterDemos('Event', this)" class="filter-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-zinc-300 hover:text-white transition-all">Events</button>
+                </div>
+            </div>
+
+            <!-- 9:16 Vertical Reel Grid -->
+            <div id="demoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Custom Preview Bar -->
+            <div class="mt-10 glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 border border-zinc-800">
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-link"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold text-white">Preview a Custom Video URL</h3>
+                        <p class="text-xs text-zinc-400">Paste any direct .mp4 link to watch it inside our cinematic player.</p>
+                    </div>
+                </div>
+                <div class="flex w-full sm:flex-1 gap-2">
+                    <input id="customDemoUrlInput" type="url" placeholder="https://example.com/your-reel.mp4" class="flex-1 bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors">
+                    <button onclick="previewCustomUrl()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shrink-0 transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-play text-xs"></i> Play
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRICING / PACKAGES SECTION ==================== -->
+    <section id="packages" class="py-16 sm:py-24 relative border-t border-zinc-900 bg-zinc-950/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <span class="text-amber-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">Transparent Pricing</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Choose Your Reels Package</h2>
+                <p class="text-zinc-400 text-sm sm:text-base mt-3">No hidden charges. Select a package below and it will be automatically applied in the booking form.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+                <!-- Package 1: Standard Reel -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-semibold">Starter</span>
+                            <i class="fa-solid fa-film text-zinc-500 text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white mt-5">Standard Reel</h3>
+                        <p class="text-zinc-400 text-sm mt-1">Perfect for clean birthday wishes, casual outings & simple reels.</p>
+                        <div class="mt-6 flex items-baseline gap-1">
+                            <span class="font-display font-extrabold text-4xl text-white">₹1,000</span>
+                            <span class="text-zinc-400 text-sm">/ reel</span>
+                        </div>
+                        <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400"></i> Up to 60 Seconds Duration</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400"></i> Smooth Beat-Sync Cuts</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400"></i> Basic Color Correction</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400"></i> 1080p Full HD Export</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400"></i> 1 Free Minor Revision</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPackage('standard', 'Standard Reel', 1000)" class="mt-8 w-full py-3.5 rounded-2xl bg-zinc-800 hover:bg-amber-400 hover:text-black text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                        <span>Select & Book</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Package 2: Cinematic Speed Ramp Reel (Popular) -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between popular-ring relative hover:-translate-y-1 transition-transform duration-300">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-black text-xs font-bold uppercase tracking-wider shadow-lg">
+                        Most Popular
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold">Premium</span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white mt-5">Cinematic Speed Ramp Reel</h3>
+                        <p class="text-zinc-400 text-sm mt-1">High-energy visuals for weddings, pre-birthday shoots & luxury cars/bikes.</p>
+                        <div class="mt-6 flex items-baseline gap-1">
+                            <span class="font-display font-extrabold text-4xl text-amber-400">₹1,500</span>
+                            <span class="text-zinc-400 text-sm">/ reel</span>
+                        </div>
+                        <ul class="mt-6 space-y-3 text-sm text-zinc-200">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400"></i> Pro Velocity & Speed Ramping</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400"></i> Cinematic LUT Color Grading</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400"></i> SFX Risers, Whooshes & Bass Hits</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400"></i> 4K 60fps Crisp Export</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-amber-400"></i> Custom Title Typography & 2 Revisions</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPackage('premium', 'Cinematic Speed Ramp Reel', 1500)" class="mt-8 w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-bold text-sm shadow-lg shadow-amber-500/20 hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                        <span>Select & Book</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Package 3: Event Reels Bundle -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:-translate-y-1 transition-transform duration-300">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold">Best Value</span>
+                            <i class="fa-solid fa-layer-group text-indigo-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white mt-5">Event Reels Bundle</h3>
+                        <p class="text-zinc-400 text-sm mt-1">Complete coverage pack for weddings, haldi, reception or big events.</p>
+                        <div class="mt-6 flex items-baseline gap-1">
+                            <span class="font-display font-extrabold text-4xl text-white">₹3,500</span>
+                            <span class="text-zinc-400 text-sm">/ 3 reels</span>
+                        </div>
+                        <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-indigo-400"></i> 3 Full Cinematic Reels Included</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-indigo-400"></i> Teaser + Highlight + Entry Reel</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-indigo-400"></i> Priority 24–36 Hr Delivery</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-indigo-400"></i> 4K 60fps Master Exports</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-indigo-400"></i> Unlimited Minor Tweaks</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPackage('bundle', 'Event Reels Bundle', 3500)" class="mt-8 w-full py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                        <span>Select & Book</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== REELS BOOKING FORM SECTION ==================== -->
+    <section id="book" class="py-16 sm:py-24 relative border-t border-zinc-900">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                <span class="text-amber-400 text-xs sm:text-sm font-semibold uppercase tracking-widest">Instant Slot Reservation</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Book Your Reel</h2>
+                <p class="text-zinc-400 text-sm sm:text-base mt-2">Fill out the details below. Your Order ID will be generated instantly with a WhatsApp confirmation link.</p>
+            </div>
+
+            <!-- Booking Form Card -->
+            <div id="bookingFormWrapper" class="glass-card rounded-3xl p-6 sm:p-10 border border-zinc-800 shadow-2xl">
+                <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-6">
+                    <!-- Selected Package & Quantity Summary Bar -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-2xl bg-zinc-950/80 border border-zinc-800">
+                        <div class="md:col-span-2">
+                            <label for="packageSelect" class="block text-xs font-medium text-zinc-400 mb-1.5">Reels Package</label>
+                            <select id="packageSelect" onchange="updatePriceCalculation()" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                                <option value="standard" data-price="1000" data-name="Standard Reel">Standard Reel — ₹1,000 / reel</option>
+                                <option value="premium" data-price="1500" data-name="Cinematic Speed Ramp Reel">Cinematic Speed Ramp Reel — ₹1,500 / reel</option>
+                                <option value="bundle" data-price="3500" data-name="Event Reels Bundle">Event Reels Bundle — ₹3,500 / bundle</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="quantityInput" class="block text-xs font-medium text-zinc-400 mb-1.5">Quantity</label>
+                            <div class="flex items-center">
+                                <button type="button" onclick="adjustQuantity(-1)" class="w-10 h-10 rounded-l-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold transition-colors">-</button>
+                                <input id="quantityInput" type="number" min="1" max="10" value="1" onchange="updatePriceCalculation()" class="w-full h-10 text-center bg-zinc-900 border-y border-zinc-700 text-white font-semibold text-sm focus:outline-none">
+                                <button type="button" onclick="adjustQuantity(1)" class="w-10 h-10 rounded-r-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold transition-colors">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer Info -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="customerName" class="block text-xs font-medium text-zinc-300 mb-1.5">Customer Name <span class="text-amber-400">*</span></label>
+                            <input id="customerName" type="text" required placeholder="e.g., Sai Kiran" class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors">
+                        </div>
+                        <div>
+                            <label for="phoneNumber" class="block text-xs font-medium text-zinc-300 mb-1.5">Phone / WhatsApp Number <span class="text-amber-400">*</span></label>
+                            <input id="phoneNumber" type="tel" required placeholder="e.g., 9876543210" class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Reel Type & Delivery Date -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="reelCategory" class="block text-xs font-medium text-zinc-300 mb-1.5">Event / Reel Category <span class="text-amber-400">*</span></label>
+                            <select id="reelCategory" required class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors">
+                                <option value="Wedding Reel">Wedding Reel</option>
+                                <option value="Pre-Birthday Reel">Pre-Birthday Reel</option>
+                                <option value="Cinematic Speed Ramp">Cinematic Speed Ramp</option>
+                                <option value="Event Highlight">Event Highlight</option>
+                                <option value="Car / Bike Entry Reel">Car / Bike Entry Reel</option>
+                                <option value="Travel / Vlog Reel">Travel / Vlog Reel</option>
+                                <option value="Other Custom Reel">Other Custom Reel</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="deliveryDate" class="block text-xs font-medium text-zinc-300 mb-1.5">Preferred Delivery Date <span class="text-amber-400">*</span></label>
+                            <input id="deliveryDate" type="date" required class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 transition-colors [color-scheme:dark]">
+                        </div>
+                    </div>
+
+                    <!-- Song & Title -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="songInput" class="block text-xs font-medium text-zinc-300 mb-1.5">Preferred Song Name / Theme</label>
+                            <input id="songInput" type="text" placeholder="Song name or Instagram audio link" class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors">
+                        </div>
+                        <div>
+                            <label for="reelTitle" class="block text-xs font-medium text-zinc-300 mb-1.5">Title / Text to Display on Reel</label>
+                            <input id="reelTitle" type="text" placeholder="e.g., Happy Birthday Arjun | 2026" class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Footage Drive Link -->
+                    <div>
+                        <label for="footageLink" class="block text-xs font-medium text-zinc-300 mb-1.5">Footage / Google Drive Link <span class="text-zinc-500">(Optional — can also send on WhatsApp)</span></label>
+                        <input id="footageLink" type="url" placeholder="https://drive.google.com/drive/folders/..." class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors">
+                    </div>
+
+                    <!-- Payment Mode & Copy UPI ID -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-300 mb-2">Payment Mode</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="paymentMode" value="PhonePe" checked class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-zinc-800 bg-zinc-950/90 text-center text-xs font-medium text-zinc-300 peer-checked:border-amber-400 peer-checked:bg-amber-400/10 peer-checked:text-amber-300 transition-all">
+                                        PhonePe
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="paymentMode" value="GPay" class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-zinc-800 bg-zinc-950/90 text-center text-xs font-medium text-zinc-300 peer-checked:border-amber-400 peer-checked:bg-amber-400/10 peer-checked:text-amber-300 transition-all">
+                                        GPay
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="paymentMode" value="UPI" class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-zinc-800 bg-zinc-950/90 text-center text-xs font-medium text-zinc-300 peer-checked:border-amber-400 peer-checked:bg-amber-400/10 peer-checked:text-amber-300 transition-all">
+                                        UPI
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="paymentMode" value="Cash" class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-zinc-800 bg-zinc-950/90 text-center text-xs font-medium text-zinc-300 peer-checked:border-amber-400 peer-checked:bg-amber-400/10 peer-checked:text-amber-300 transition-all">
+                                        Cash
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Copy UPI ID Box -->
+                        <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <span class="block text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Official UPI ID</span>
+                                <span id="upiIdText" class="text-sm font-mono font-semibold text-amber-400 truncate block">srivarshadigital@ybl</span>
+                            </div>
+                            <button type="button" onclick="copyUpiId()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-colors">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="copyBtnLabel">Copy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Notes -->
+                    <div>
+                        <label for="notesInput" class="block text-xs font-medium text-zinc-300 mb-1.5">Additional Notes / Theme Details</label>
+                        <textarea id="notesInput" rows="3" placeholder="Any specific clips to highlight, transitions, or color vibe..." class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors resize-none"></textarea>
+                    </div>
+
+                    <!-- Apply Special Offer / Promo Code -->
+                    <div class="p-4 rounded-2xl bg-zinc-950/80 border border-zinc-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="offerSelect" class="text-xs font-semibold text-amber-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-tags"></i> Apply Special Offer / Promo Code
+                            </label>
+                            <span id="appliedOfferBadge" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">Discount Applied</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <select id="offerSelect" onchange="handleOfferDropdownChange()" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                                <option value="">No Offer Selected</option>
+                            </select>
+                            <div class="flex gap-2">
+                                <input id="promoCodeInput" type="text" placeholder="Enter promo code" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-2.5 text-sm text-white uppercase placeholder-zinc-500 focus:outline-none focus:border-amber-400">
+                                <button type="button" onclick="applyPromoCodeInput()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs shrink-0 transition-colors">
+                                    Apply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Price Total & Submit Button -->
+                    <div class="pt-4 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-5">
+                        <div class="text-center sm:text-left">
+                            <span class="text-xs text-zinc-400 block">Estimated Total Payable</span>
+                            <div class="flex items-baseline gap-2.5 justify-center sm:justify-start">
+                                <span id="liveSubtotalStrike" class="hidden font-display font-semibold text-lg text-zinc-500 line-through">₹1,000</span>
+                                <span id="liveTotalDisplay" class="font-display font-extrabold text-3xl sm:text-4xl text-amber-400">₹1,000</span>
+                                <span id="livePackageSummary" class="text-xs text-zinc-400">1 × Standard Reel</span>
+                            </div>
+                            <div id="liveDiscountNote" class="hidden text-xs text-emerald-400 font-medium mt-0.5">You save ₹0</div>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-bold text-base shadow-xl shadow-amber-500/25 hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Confirm Booking</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Booking Confirmation Card (Hidden initially) -->
+            <div id="confirmationCard" class="hidden glass-card rounded-3xl p-6 sm:p-10 border border-emerald-500/30 shadow-2xl text-center">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-5 text-3xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold uppercase tracking-wider">Booking Confirmed</span>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-white mt-3">Thank You, <span id="confirmName">Customer</span>!</h3>
+                <p class="text-zinc-400 text-sm mt-2">Your reel slot is reserved with Sri Varsha Digital. Share this order on WhatsApp to start immediately.</p>
+
+                <div class="mt-6 max-w-md mx-auto bg-zinc-950/90 border border-zinc-800 rounded-2xl p-5 text-left space-y-2.5 text-sm">
+                    <div class="flex justify-between"><span class="text-zinc-400">Order ID:</span><span id="confirmOrderId" class="font-mono font-bold text-amber-400">#SVD-000000</span></div>
+                    <div class="flex justify-between"><span class="text-zinc-400">Package:</span><span id="confirmPackage" class="text-white font-medium">Standard Reel</span></div>
+                    <div class="flex justify-between"><span class="text-zinc-400">Category:</span><span id="confirmCategory" class="text-white font-medium">Wedding Reel</span></div>
+                    <div class="flex justify-between"><span class="text-zinc-400">Delivery Date:</span><span id="confirmDate" class="text-white font-medium">--</span></div>
+                    <div class="flex justify-between"><span class="text-zinc-400">Payment Mode:</span><span id="confirmPayment" class="text-white font-medium">PhonePe</span></div>
+                    <div id="confirmOfferRow" class="hidden flex justify-between"><span class="text-zinc-400">Applied Offer:</span><span id="confirmOffer" class="text-emerald-400 font-medium">--</span></div>
+                    <div class="flex justify-between pt-2 border-t border-zinc-800"><span class="text-zinc-300 font-semibold">Total Amount:</span><span id="confirmTotal" class="font-bold text-amber-400 text-base">₹1,000</span></div>
+                </div>
+
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a id="whatsappSendBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/20">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Send on WhatsApp</span>
+                    </a>
+                    <button onclick="resetBookingForm()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition-all">
+                        Book Another Reel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-zinc-900 bg-zinc-950/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-black text-sm">
+                    <i class="fa-solid fa-clapperboard"></i>
+                </div>
+                <span class="font-display font-bold text-white">Sri Varsha <span class="text-amber-400">Digital</span></span>
+            </div>
+            <p class="text-xs text-zinc-500">© 2026 Sri Varsha Digital. All rights reserved. Crafted for cinematic storytelling.</p>
+            <div class="flex items-center gap-4 text-zinc-400">
+                <a href="#demos" class="hover:text-amber-400 text-xs transition-colors">Demos</a>
+                <a href="#packages" class="hover:text-amber-400 text-xs transition-colors">Pricing</a>
+                <button onclick="openLookupDrawer()" class="hover:text-amber-400 text-xs transition-colors">My Bookings</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FULLSCREEN VIDEO MODAL ==================== -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+        <button onclick="closeVideoModal()" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700 text-white hover:text-amber-400 flex items-center justify-center text-lg transition-colors z-10" aria-label="Close modal">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="w-full max-w-md flex flex-col items-center gap-4">
+            <div class="w-full flex items-center justify-between px-1">
+                <div>
+                    <span id="modalCategory" class="text-[11px] font-semibold uppercase tracking-widest text-amber-400">Category</span>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg text-white">Demo Reel Title</h3>
+                </div>
+                <button onclick="bookFromModal()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-black font-bold text-xs hover:brightness-110 transition-all">
+                    Book This Style
+                </button>
+            </div>
+
+            <!-- 9:16 Video Player -->
+            <div class="relative w-full reel-aspect max-h-[72vh] rounded-3xl overflow-hidden bg-zinc-950 border border-zinc-800 shadow-2xl">
+                <video id="modalVideoPlayer" class="w-full h-full object-cover" controls playsinline loop></video>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MY BOOKINGS / ORDER LOOKUP DRAWER ==================== -->
+    <div id="lookupOverlay" onclick="closeLookupDrawer()" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm transition-opacity"></div>
+    <aside id="lookupDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-zinc-950 border-l border-zinc-800 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+            <div>
+                <h3 class="font-display font-bold text-lg text-white">My Bookings</h3>
+                <p class="text-xs text-zinc-400">Search by Order ID, name, or phone number</p>
+            </div>
+            <button onclick="closeLookupDrawer()" class="w-9 h-9 rounded-xl bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="p-5 border-b border-zinc-800/80">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"></i>
+                <input id="lookupSearchInput" type="text" oninput="renderBookingsList()" placeholder="Search #SVD-... name or phone number" class="w-full bg-zinc-900 border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400">
+            </div>
+        </div>
+
+        <div id="bookingsListContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Populated from localStorage -->
+        </div>
+    </aside>
+
+    <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="w-full max-w-md glass-card rounded-3xl p-6 sm:p-8 border border-zinc-800 shadow-2xl relative">
+            <button onclick="closeAdminLoginModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center transition-colors" aria-label="Close login modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-black text-lg shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-xl text-white">Admin Login</h3>
+                    <p class="text-xs text-zinc-400">Sri Varsha Digital Management</p>
+                </div>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label for="adminUsername" class="block text-xs font-medium text-zinc-300 mb-1.5">Username</label>
+                    <input id="adminUsername" type="text" required autocomplete="username" placeholder="Enter username" class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors">
+                </div>
+                <div>
+                    <label for="adminPassword" class="block text-xs font-medium text-zinc-300 mb-1.5">Password</label>
+                    <div class="relative">
+                        <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Enter password" class="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl pl-4 pr-11 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400 transition-colors">
+                        <button type="button" onclick="toggleAdminPasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-amber-400 p-1 transition-colors" aria-label="Show or hide password">
+                            <i id="adminPasswordEye" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <p id="adminLoginError" class="hidden text-xs text-rose-400 font-medium bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2"></p>
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-bold text-sm shadow-lg shadow-amber-500/20 hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Sign In</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN DASHBOARD PANEL ==================== -->
+    <div id="adminPanelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-2 sm:p-6">
+        <div class="w-full max-w-6xl h-[92vh] bg-zinc-950 border border-zinc-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+            <!-- Panel Header -->
+            <div class="p-4 sm:p-6 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-4 bg-zinc-900/40">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-black shadow-lg shadow-amber-500/20">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-white">Sri Varsha <span class="text-amber-400">Digital</span> Admin</h3>
+                        <p class="text-xs text-zinc-400">Manage bookings, special offers & demo reels</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                    <button onclick="closeAdminPanel()" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center transition-colors" aria-label="Close panel">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Tabs -->
+            <div class="px-4 sm:px-6 pt-4 border-b border-zinc-800 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button onclick="switchAdminTab('bookings', this)" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-amber-400 text-black flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-receipt"></i> Bookings
+                    <span id="adminTabBookingsCount" class="px-1.5 py-0.5 rounded-full bg-black/20 text-[10px] font-bold">0</span>
+                </button>
+                <button onclick="switchAdminTab('offers', this)" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 hover:text-white flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-tags"></i> Offers & Ads
+                    <span id="adminTabOffersCount" class="px-1.5 py-0.5 rounded-full bg-zinc-800 text-amber-400 text-[10px] font-bold">0</span>
+                </button>
+                <button onclick="switchAdminTab('reels', this)" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 hover:text-white flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-film"></i> Demo Reels
+                    <span id="adminTabReelsCount" class="px-1.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-bold">0</span>
+                </button>
+            </div>
+                <!-- TAB 2: OFFERS & ADS MANAGEMENT -->
+                <div id="adminTabOffers" class="hidden space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-display font-bold text-base text-white">Offers & Top Advertisement Banner</h4>
+                            <p class="text-xs text-zinc-400">Active offers & ads appear live in the top advertisement row and on the booking page.</p>
+                        </div>
+                        <button onclick="openOfferForm()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-bold text-xs shadow-lg shadow-amber-500/20 hover:brightness-110 flex items-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-plus"></i> Add Offer / Ad
+                        </button>
+                    </div>
+
+                    <!-- Dedicated Top Ad Banner Controls -->
+                    <div class="p-4 rounded-2xl bg-zinc-900/70 border border-amber-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold text-amber-400 flex items-center gap-1.5"><i class="fa-solid fa-bullhorn"></i> Top Advertisement Banner</span>
+                            <p class="text-[11px] text-zinc-400 mt-0.5">Show or hide the very top scrolling advertisement row across Sri Varsha Digital.</p>
+                        </div>
+                        <label class="inline-flex items-center gap-2.5 cursor-pointer bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 shrink-0">
+                            <input id="topAdGlobalToggle" type="checkbox" onchange="toggleGlobalTopAdBanner(this.checked)" checked class="w-4 h-4 accent-amber-400 rounded">
+                            <span class="text-xs font-semibold text-white">Enable Top Ad Row</span>
+                        </label>
+                    </div>
+
+                    <!-- Add / Update Offer Form -->
+                    <form id="adminOfferForm" onsubmit="saveAdminOffer(event)" class="hidden p-5 rounded-2xl bg-zinc-900/80 border border-amber-500/30 space-y-4">
+                        <input type="hidden" id="offerFormId">
+                        <div class="flex items-center justify-between">
+                            <h5 id="offerFormHeading" class="font-display font-semibold text-sm text-amber-400">Create New Offer</h5>
+                            <button type="button" onclick="cancelOfferForm()" class="text-xs text-zinc-400 hover:text-white">Cancel</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Offer Title *</label>
+                                <input id="offerTitleInput" type="text" required placeholder="e.g., Festive Special" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Promo Code *</label>
+                                <input id="offerCodeInput" type="text" required placeholder="e.g., SVD20" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white uppercase focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Discount Type</label>
+                                <select id="offerTypeInput" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                                    <option value="percent">Percentage (%)</option>
+                                    <option value="flat">Flat Amount (₹)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Discount Value *</label>
+                                <input id="offerValueInput" type="number" min="1" required placeholder="e.g., 20 or 300" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                            <div class="sm:col-span-2">
+                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Short Description</label>
+                                <input id="offerDescInput" type="text" placeholder="e.g., Flat ₹300 off on all Wedding & Event Reels" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="flex items-center gap-2.5 cursor-pointer bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2">
+                                    <input id="offerActiveInput" type="checkbox" checked class="w-4 h-4 accent-amber-400 rounded">
+                                    <span class="text-xs font-medium text-zinc-200">Active on Public Page</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 cursor-pointer bg-zinc-950 border border-amber-500/30 rounded-xl px-3.5 py-2">
+                                    <input id="offerTopAdInput" type="checkbox" checked class="w-4 h-4 accent-amber-400 rounded">
+                                    <span class="text-xs font-medium text-amber-300">Feature in Top Ad Row</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs flex items-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-plus"></i> Add Demo Reel
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="adminReelsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-zinc-900 border border-amber-500/40 text-white text-sm font-medium shadow-2xl hidden items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-amber-400"></i>
+        <span id="toastMessage">Copied!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Default Demo Reels Data
+        const DEFAULT_DEMO_REELS = [
+            {
+                id: 1,
+                title: "Royal Wedding Teaser",
+                category: "Wedding",
+                duration: "0:45",
+                price: 1500,
+                badge: "Trending",
+                videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-bride-and-groom-dancing-at-a-wedding-42651-large.mp4",
+                poster: "https://placehold.co/450x800/18181b/f59e0b?text=Wedding+Reel"
+            },
+            {
+                id: 2,
+                title: "Pre-Birthday Cinematic",
+                category: "Pre-Birthday",
+                duration: "0:38",
+                price: 1000,
+                badge: "Popular",
+                videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-woman-walking-on-the-beach-at-sunset-1197-large.mp4",
+                poster: "https://placehold.co/450x800/18181b/f59e0b?text=Pre-Birthday"
+            },
+            {
+                id: 3,
+                title: "Night Speed Ramp Reel",
+                category: "Speed Ramp",
+                duration: "0:28",
+                price: 1500,
+                badge: "4K 60fps",
+                videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-sports-car-driving-fast-on-a-highway-at-night-34571-large.mp4",
+                poster: "https://placehold.co/450x800/18181b/f59e0b?text=Speed+Ramp"
+            },
+            {
+                id: 4,
+                title: "Concert & Event Highlight",
+                category: "Event",
+                duration: "0:52",
+                price: 1000,
+                badge: "Best Seller",
+                videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-crowd-at-a-concert-with-lights-42591-large.mp4",
+                poster: "https://placehold.co/450x800/18181b/f59e0b?text=Event+Reel"
+            }
+        ];
+
+        const STORAGE_KEY = 'sri_varsha_digital_bookings';
+        const OFFERS_KEY = 'sri_varsha_digital_offers';
+        const REELS_KEY = 'sri_varsha_digital_reels';
+        const ADMIN_SESSION_KEY = 'sri_varsha_digital_admin_session';
+        const TOP_AD_ENABLED_KEY = 'sri_varsha_digital_top_ad_enabled';
+
+        // Pre-populated Default Promotional Offers (shown immediately on first load)
+        const DEFAULT_OFFERS = [
+            {
+                id: 'offer-svd10',
+                title: 'First Reel Offer: 10% OFF',
+                code: 'SVD10',
+                type: 'percent',
+                value: 10,
+                description: 'Instant 10% discount on your very first reel booking.',
+                active: true,
+                showInTopAd: true
+            },
+            {
+                id: 'offer-bundle500',
+                title: 'Event Reels Bundle: ₹500 OFF',
+                code: 'BUNDLE500',
+                type: 'flat',
+                value: 500,
+                description: 'Flat ₹500 off on the 3-Reel Event Bundle package.',
+                active: true,
+                showInTopAd: true
+            },
+            {
+                id: 'offer-speed200',
+                title: 'Speed Ramp Reel: ₹200 OFF',
+                code: 'SPEED200',
+                type: 'flat',
+                value: 200,
+                description: 'Flat ₹200 off on Cinematic Speed Ramp Reel bookings.',
+                active: true,
+                showInTopAd: true
+            }
+        ];
+
+        let DEMO_REELS = [];
+        let activeModalCategory = '';
+        let appliedOfferId = '';
+
+        function getDemoReels() {
+            try {
+                const stored = JSON.parse(localStorage.getItem(REELS_KEY));
+                if (Array.isArray(stored) && stored.length > 0) return stored;
+            } catch {}
+            return [...DEFAULT_DEMO_REELS];
+        }
+
+        function saveDemoReels(reels) {
+            DEMO_REELS = reels;
+            localStorage.setItem(REELS_KEY, JSON.stringify(reels));
+        }
+
+        function getOffers() {
+            try {
+                const raw = localStorage.getItem(OFFERS_KEY);
+                if (raw === null) {
+                    localStorage.setItem(OFFERS_KEY, JSON.stringify(DEFAULT_OFFERS));
+                    return [...DEFAULT_OFFERS];
+                }
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [...DEFAULT_OFFERS];
+            } catch {
+                return [...DEFAULT_OFFERS];
+            }
+        }
+
+        // Initialize app on load
+        window.addEventListener('DOMContentLoaded', () => {
+            DEMO_REELS = getDemoReels();
+            renderDemoGrid(DEMO_REELS);
+            renderTopAdBanner();
+            renderPublicOffers();
+            populateOfferDropdown();
+            setDefaultDeliveryDate();
+            updatePriceCalculation();
+            updateBookingBadge();
+            syncAdminNavState();
+            const toggleEl = document.getElementById('topAdGlobalToggle');
+            if (toggleEl) toggleEl.checked = isTopAdBannerEnabled();
+        });
+
+        function isTopAdBannerEnabled() {
+            const val = localStorage.getItem(TOP_AD_ENABLED_KEY);
+            return val === null ? true : val === 'true';
+        }
+
+        function toggleGlobalTopAdBanner(enabled) {
+            localStorage.setItem(TOP_AD_ENABLED_KEY, enabled ? 'true' : 'false');
+            renderTopAdBanner();
+            showToast(enabled ? 'Top Advertisement Row enabled' : 'Top Advertisement Row hidden');
+        }
+
+        function renderTopAdBanner() {
+            const section = document.getElementById('topAdBannerSection');
+            const track = document.getElementById('topAdMarqueeTrack');
+            const cardsContainer = document.getElementById('topAdCardsContainer');
+            const cardsGrid = document.getElementById('topAdCardsGrid');
+            if (!section || !track) return;
+
+            if (!isTopAdBannerEnabled()) {
+                section.classList.add('hidden');
+                return;
+            }
+            section.classList.remove('hidden');
+
+            const featuredAds = getOffers().filter(o => o.active && o.showInTopAd !== false);
+
+            // Marquee items (falls back to default Sri Varsha Digital promo announcements if no offers exist)
+            const marqueeItems = featuredAds.length > 0
+                ? featuredAds.map(o => {
+                    const badge = o.type === 'percent' ? `${o.value}% OFF` : `₹${o.value} OFF`;
+                    return `<button onclick="applyOfferFromBanner('${o.id}')" class="inline-flex items-center gap-2 hover:text-white transition-colors whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-full bg-amber-400 text-black text-[10px] font-extrabold uppercase">${badge}</span>
+                        <span>${o.title}</span>
+                        <span class="font-mono text-white/90 bg-black/40 border border-amber-500/40 px-1.5 py-0.5 rounded text-[10px]">${o.code}</span>
+                    </button>`;
+                })
+                : [
+                    `<span class="inline-flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-fire text-orange-400"></i> Sri Varsha Digital • 24–48 Hr Express Reels Delivery</span>`,
+                    `<span class="inline-flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-star text-amber-400"></i> Cinematic Speed Ramp Reels starting at ₹1,500</span>`,
+                    `<span class="inline-flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-layer-group text-amber-400"></i> Event Reels Bundle (3 Reels) — ₹3,500 Only</span>`
+                ];
+
+            // Duplicate track for seamless infinite marquee scroll
+            const rowHtml = marqueeItems.join('<span class="text-amber-500/40">•</span>');
+            track.innerHTML = `${rowHtml}<span class="text-amber-500/40">•</span>${rowHtml}`;
+
+            // Featured Advertisement Cards Row below marquee when active ads exist
+            if (featuredAds.length > 0) {
+                cardsContainer.classList.remove('hidden');
+                cardsGrid.innerHTML = featuredAds.map(o => {
+                    const badge = o.type === 'percent' ? `${o.value}% OFF` : `₹${o.value} OFF`;
+                    return `
+                        <div class="relative overflow-hidden rounded-2xl p-4 bg-zinc-950/95 border border-amber-400/50 shadow-[0_0_25px_-8px_rgba(245,158,11,0.45)] hover:border-amber-300 hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-black text-xs font-extrabold uppercase tracking-wide shadow-md shadow-amber-500/30">${badge}</span>
+                                <span class="font-mono text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-500/40 px-2.5 py-1 rounded-lg">${o.code}</span>
+                            </div>
+                            <div class="leading-snug">
+                                <div class="font-display font-bold text-base text-white">${o.title}</div>
+                                <div class="text-xs text-zinc-400 mt-0.5">${o.description || 'Limited time offer'}</div>
+                            </div>
+                            <button onclick="applyOfferFromBanner('${o.id}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-black font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20 transition-all">
+                                <i class="fa-solid fa-bolt"></i> Apply Offer • ${o.code}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                cardsContainer.classList.add('hidden');
+            }
+        }
+
+        function saveOffers(offers) {
+            localStorage.setItem(OFFERS_KEY, JSON.stringify(offers));
+        }
+
+        function renderPublicOffers() {
+            const section = document.getElementById('offersSection');
+            const grid = document.getElementById('publicOffersGrid');
+            const activeOffers = getOffers().filter(o => o.active);
+
+            if (activeOffers.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            grid.innerHTML = activeOffers.map(offer => {
+                const badgeText = offer.type === 'percent' ? `${offer.value}% OFF` : `₹${offer.value} OFF`;
+                return `
+                    <div class="glass-card rounded-2xl p-5 border border-amber-500/30 hover:border-amber-400 transition-all flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-black text-xs font-extrabold tracking-wide">
+                                    ${badgeText}
+                                </span>
+                                <span class="font-mono text-xs font-bold text-amber-300 bg-zinc-900 border border-zinc-700 px-2.5 py-1 rounded-lg">
+                                    ${offer.code}
+                                </span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white mt-3">${offer.title}</h3>
+                            ${offer.description ? `<p class="text-xs text-zinc-400 mt-1">${offer.description}</p>` : ''}
+                        </div>
+                        <button onclick="applyOfferFromBanner('${offer.id}')" class="w-full py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400 text-amber-300 hover:text-black border border-amber-500/30 font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-tag"></i> Apply Offer & Book
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function populateOfferDropdown() {
+            const select = document.getElementById('offerSelect');
+            const activeOffers = getOffers().filter(o => o.active);
+            const currentVal = appliedOfferId;
+            select.innerHTML = `<option value="">No Offer Selected</option>` + activeOffers.map(o => {
+                const label = o.type === 'percent' ? `${o.value}% OFF` : `₹${o.value} OFF`;
+                return `<option value="${o.id}">${o.title} (${o.code}) — ${label}</option>`;
+            }).join('');
+            if (activeOffers.some(o => o.id === currentVal)) {
+                select.value = currentVal;
+            } else {
+                appliedOfferId = '';
+            }
+        }
+
+        function applyOfferFromBanner(id) {
+            appliedOfferId = id;
+            const offer = getOffers().find(o => o.id === id);
+            document.getElementById('offerSelect').value = id;
+            document.getElementById('promoCodeInput').value = offer ? offer.code : '';
+            updatePriceCalculation();
+            showToast(offer ? `Offer "${offer.code}" applied!` : 'Offer applied!');
+            document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleOfferDropdownChange() {
+            appliedOfferId = document.getElementById('offerSelect').value;
+            const offer = getOffers().find(o => o.id === appliedOfferId);
+            document.getElementById('promoCodeInput').value = offer ? offer.code : '';
+            updatePriceCalculation();
+        }
+
+        function applyPromoCodeInput() {
+            const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+            if (!code) {
+                appliedOfferId = '';
+                document.getElementById('offerSelect').value = '';
+                updatePriceCalculation();
+                return;
+            }
+            const match = getOffers().find(o => o.active && o.code.toUpperCase() === code);
+            if (!match) {
+                showToast('Invalid or inactive promo code.');
+                return;
+            }
+            appliedOfferId = match.id;
+            document.getElementById('offerSelect').value = match.id;
+            updatePriceCalculation();
+            showToast(`Promo code ${match.code} applied!`);
+        }
+
+        // Set default delivery date to 2 days from today
+        function setDefaultDeliveryDate() {
+            const input = document.getElementById('deliveryDate');
+            const d = new Date();
+            d.setDate(d.getDate() + 2);
+            const formatted = d.toISOString().split('T')[0];
+            input.value = formatted;
+            input.min = new Date().toISOString().split('T')[0];
+        }
+
+        // Render 9:16 Demo Reel Cards
+        function renderDemoGrid(reels) {
+            const grid = document.getElementById('demoGrid');
+            grid.innerHTML = reels.map(reel => `
+                <article class="group glass-card rounded-3xl overflow-hidden border border-zinc-800/90 hover:border-amber-500/40 transition-all duration-300 flex flex-col">
+                    <div class="relative reel-aspect bg-zinc-950 overflow-hidden">
+                        <video
+                            id="video-${reel.id}"
+                            src="${reel.videoUrl}"
+                            poster="${reel.poster}"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            playsinline
+                            muted
+                            loop
+                            preload="metadata"
+                        ></video>
+
+                        <!-- Top Badges -->
+                        <div class="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                            <span class="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-amber-300 text-[10px] font-bold uppercase tracking-wider border border-white/10">
+                                ${reel.badge}
+                            </span>
+                            <span class="px-2 py-1 rounded-full bg-black/65 backdrop-blur-md text-zinc-200 text-[10px] font-medium">
+                                ${reel.duration}
+                            </span>
+                        </div>
+
+                        <!-- Center Play/Pause Overlay Button -->
+                        <button onclick="toggleInlineVideo(${reel.id}, event)" class="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10 transition-colors" aria-label="Play or pause preview">
+                            <div id="playIcon-${reel.id}" class="w-14 h-14 rounded-full bg-amber-400/95 text-black flex items-center justify-center text-lg shadow-xl shadow-black/40 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-play ml-0.5"></i>
+                            </div>
+                        </button>
+
+                        <!-- Bottom Floating Controls -->
+                        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                            <button onclick="toggleMuteVideo(${reel.id}, event)" class="w-9 h-9 rounded-full bg-black/65 backdrop-blur-md text-white hover:text-amber-400 flex items-center justify-center text-xs border border-white/10 transition-colors" title="Mute / Unmute">
+                                <i id="muteIcon-${reel.id}" class="fa-solid fa-volume-xmark"></i>
+                            </button>
+                            <button onclick="openVideoModal('${reel.title.replace(/'/g, "\\'")}', '${reel.category}', '${reel.videoUrl}')" class="px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-white hover:text-amber-400 text-[11px] font-semibold flex items-center gap-1.5 border border-white/10 transition-colors">
+                                <i class="fa-solid fa-expand text-[10px]"></i> Fullscreen
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card Info -->
+                    <div class="p-4 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[11px] font-semibold text-amber-400 uppercase tracking-wider">${reel.category}</span>
+                            <h3 class="font-display font-semibold text-sm text-white truncate">${reel.title}</h3>
+                        </div>
+                        <button onclick="quickBookStyle('${reel.category}', ${reel.price})" class="shrink-0 px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-amber-400 hover:text-black text-zinc-200 text-xs font-semibold transition-colors">
+                            ₹${reel.price}
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Filter Demos by Category
+        function filterDemos(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-amber-400', 'text-black', 'font-semibold');
+                b.classList.add('glass-card', 'text-zinc-300', 'font-medium');
+            });
+            btn.classList.add('bg-amber-400', 'text-black', 'font-semibold');
+            btn.classList.remove('glass-card', 'text-zinc-300', 'font-medium');
+
+            const filtered = category === 'all' ? DEMO_REELS : DEMO_REELS.filter(r => r.category === category);
+            renderDemoGrid(filtered);
+        }
+
+        // Inline Play / Pause
+        function toggleInlineVideo(id, event) {
+            event.stopPropagation();
+            const vid = document.getElementById(`video-${id}`);
+            const iconWrap = document.getElementById(`playIcon-${id}`);
+
+            // Pause all other inline videos
+            DEMO_REELS.forEach(r => {
+                if (r.id !== id) {
+                    const other = document.getElementById(`video-${r.id}`);
+                    const otherIcon = document.getElementById(`playIcon-${r.id}`);
+                    if (other && !other.paused) {
+                        other.pause();
+                        if (otherIcon) {
+                            otherIcon.innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
+                            otherIcon.classList.remove('opacity-0');
+                        }
+                    }
+                }
+            });
+
+            if (vid.paused) {
+                vid.play().catch(() => {});
+                iconWrap.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                iconWrap.classList.add('opacity-0', 'group-hover:opacity-100');
+            } else {
+                vid.pause();
+                iconWrap.innerHTML = '<i class="fa-solid fa-play ml-0.5"></i>';
+                iconWrap.classList.remove('opacity-0');
+            }
+        }
+
+        // Mute / Unmute Inline Video
+        function toggleMuteVideo(id, event) {
+            event.stopPropagation();
+            const vid = document.getElementById(`video-${id}`);
+            const icon = document.getElementById(`muteIcon-${id}`);
+            vid.muted = !vid.muted;
+            icon.className = vid.muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+        }
+
+        // Fullscreen Modal Player
+        function openVideoModal(title, category, url) {
+            activeModalCategory = category;
+            const modal = document.getElementById('videoModal');
+            const player = document.getElementById('modalVideoPlayer');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalCategory').textContent = category;
+
+            player.src = url;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            player.play().catch(() => {});
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const player = document.getElementById('modalVideoPlayer');
+            player.pause();
+            player.src = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function previewCustomUrl() {
+            const url = document.getElementById('customDemoUrlInput').value.trim();
+            if (!url) {
+                showToast('Please paste a valid video URL first.');
+                return;
+            }
+            openVideoModal('Custom Video Preview', 'Custom Link', url);
+        }
+
+        function bookFromModal() {
+            closeVideoModal();
+            if (activeModalCategory && activeModalCategory !== 'Custom Link') {
+                const catSelect = document.getElementById('reelCategory');
+                for (let i = 0; i < catSelect.options.length; i++) {
+                    if (catSelect.options[i].value.toLowerCase().includes(activeModalCategory.toLowerCase())) {
+                        catSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Quick Book from Demo Card
+        function quickBookStyle(category, price) {
+            const pkgSelect = document.getElementById('packageSelect');
+            pkgSelect.value = price >= 1500 ? 'premium' : 'standard';
+            updatePriceCalculation();
+            const catSelect = document.getElementById('reelCategory');
+            for (let i = 0; i < catSelect.options.length; i++) {
+                if (catSelect.options[i].value.toLowerCase().includes(category.toLowerCase())) {
+                    catSelect.selectedIndex = i;
+                    break;
+                }
+            }
+            document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Select Package from Pricing Section
+        function selectPackage(val, name, price) {
+            document.getElementById('packageSelect').value = val;
+            document.getElementById('quantityInput').value = 1;
+            updatePriceCalculation();
+            showToast(`${name} selected!`);
+            document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function adjustQuantity(delta) {
+            const input = document.getElementById('quantityInput');
+            let val = parseInt(input.value, 10) || 1;
+            val = Math.min(10, Math.max(1, val + delta));
+            input.value = val;
+            updatePriceCalculation();
+        }
+
+        function updatePriceCalculation() {
+            const select = document.getElementById('packageSelect');
+            const option = select.options[select.selectedIndex];
+            const unitPrice = parseInt(option.dataset.price, 10);
+            const name = option.dataset.name;
+            const qty = Math.max(1, parseInt(document.getElementById('quantityInput').value, 10) || 1);
+            const subtotal = unitPrice * qty;
+
+            let discount = 0;
+            const offer = getOffers().find(o => o.active && o.id === appliedOfferId);
+            if (offer) {
+                discount = offer.type === 'percent'
+                    ? Math.round((subtotal * Number(offer.value)) / 100)
+                    : Math.min(subtotal, Number(offer.value));
+            }
+            const finalTotal = Math.max(0, subtotal - discount);
+
+            const strikeEl = document.getElementById('liveSubtotalStrike');
+            const discountNote = document.getElementById('liveDiscountNote');
+            const badgeEl = document.getElementById('appliedOfferBadge');
+
+            if (discount > 0 && offer) {
+                strikeEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+                strikeEl.classList.remove('hidden');
+                discountNote.textContent = `You save ₹${discount.toLocaleString('en-IN')} with ${offer.code}`;
+                discountNote.classList.remove('hidden');
+                badgeEl.classList.remove('hidden');
+            } else {
+                strikeEl.classList.add('hidden');
+                discountNote.classList.add('hidden');
+                badgeEl.classList.add('hidden');
+            }
+
+            document.getElementById('liveTotalDisplay').textContent = `₹${finalTotal.toLocaleString('en-IN')}`;
+            document.getElementById('livePackageSummary').textContent = `${qty} × ${name}`;
+        }
+
+        // Copy UPI ID using execCommand fallback
+        function copyUpiId() {
+            const upi = document.getElementById('upiIdText').textContent;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = upi;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const label = document.getElementById('copyBtnLabel');
+            label.textContent = 'Copied!';
+            showToast('UPI ID copied to clipboard');
+            setTimeout(() => label.textContent = 'Copy', 2000);
+        }
+
+        // Submit Booking Form & Save to localStorage
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            const select = document.getElementById('packageSelect');
+            const option = select.options[select.selectedIndex];
+            const qty = Math.max(1, parseInt(document.getElementById('quantityInput').value, 10) || 1);
+            const unitPrice = parseInt(option.dataset.price, 10);
+            const subtotal = unitPrice * qty;
+            const offer = getOffers().find(o => o.active && o.id === appliedOfferId);
+            let discount = 0;
+            if (offer) {
+                discount = offer.type === 'percent'
+                    ? Math.round((subtotal * Number(offer.value)) / 100)
+                    : Math.min(subtotal, Number(offer.value));
+            }
+            const total = Math.max(0, subtotal - discount);
+            const paymentMode = document.querySelector('input[name="paymentMode"]:checked').value;
+            const orderId = `SVD-${Math.floor(100000 + Math.random() * 900000)}`;
+
+            const booking = {
+                orderId,
+                createdAt: new Date().toLocaleString('en-IN'),
+                name: document.getElementById('customerName').value.trim(),
+                phone: document.getElementById('phoneNumber').value.trim(),
+                packageName: option.dataset.name,
+                qty,
+                subtotal,
+                discount,
+                appliedOffer: offer ? `${offer.title} (${offer.code})` : '',
+                total,
+                status: 'Pending',
+                category: document.getElementById('reelCategory').value,
+                deliveryDate: document.getElementById('deliveryDate').value,
+                song: document.getElementById('songInput').value.trim() || 'Not specified',
+                title: document.getElementById('reelTitle').value.trim() || 'None',
+                footageLink: document.getElementById('footageLink').value.trim() || 'Will send on WhatsApp',
+                paymentMode,
+                notes: document.getElementById('notesInput').value.trim() || 'None'
+            };
+
+            // Save to localStorage
+            const existing = getBookings();
+            existing.unshift(booking);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+            updateBookingBadge();
+
+            // Populate Confirmation Card
+            document.getElementById('confirmName').textContent = booking.name;
+            document.getElementById('confirmOrderId').textContent = `#${booking.orderId}`;
+            document.getElementById('confirmPackage').textContent = `${booking.qty} × ${booking.packageName}`;
+            document.getElementById('confirmCategory').textContent = booking.category;
+            document.getElementById('confirmDate').textContent = booking.deliveryDate;
+            document.getElementById('confirmPayment').textContent = booking.paymentMode;
+            const confirmOfferRow = document.getElementById('confirmOfferRow');
+            if (booking.appliedOffer) {
+                document.getElementById('confirmOffer').textContent = `${booking.appliedOffer} (-₹${booking.discount})`;
+                confirmOfferRow.classList.remove('hidden');
+            } else {
+                confirmOfferRow.classList.add('hidden');
+            }
+            document.getElementById('confirmTotal').textContent = `₹${booking.total.toLocaleString('en-IN')}`;
+
+            // Build WhatsApp Pre-filled Message
+            const offerMsg = booking.appliedOffer ? `%0A*Offer Applied:* ${booking.appliedOffer} (-₹${booking.discount})` : '';
+            const msg = `Hi Sri Varsha Digital! 🎬%0A%0A*New Reel Booking Confirmed*%0A*Order ID:* #${booking.orderId}%0A*Name:* ${booking.name}%0A*Phone:* ${booking.phone}%0A*Package:* ${booking.qty} x ${booking.packageName}%0A*Category:* ${booking.category}%0A*Song / Theme:* ${booking.song}%0A*Title:* ${booking.title}%0A*Delivery Date:* ${booking.deliveryDate}%0A*Footage Link:* ${booking.footageLink}%0A*Payment:* ${booking.paymentMode}${offerMsg}%0A*Total:* ₹${booking.total}%0A*Notes:* ${booking.notes}`;
+            document.getElementById('whatsappSendBtn').href = `https://wa.me/?text=${msg}`;
+
+            // Switch view
+            document.getElementById('bookingFormWrapper').classList.add('hidden');
+            document.getElementById('confirmationCard').classList.remove('hidden');
+            document.getElementById('confirmationCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`Booking #${booking.orderId} saved!`);
+        }
+
+        function resetBookingForm() {
+            appliedOfferId = '';
+            document.getElementById('bookingForm').reset();
+            setDefaultDeliveryDate();
+            updatePriceCalculation();
+            document.getElementById('confirmationCard').classList.add('hidden');
+            document.getElementById('bookingFormWrapper').classList.remove('hidden');
+        }
+
+        // LocalStorage Helpers
+        function getBookings() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function updateBookingBadge() {
+            const count = getBookings().length;
+            const navBadge = document.getElementById('navBookingCount');
+            const mobileDot = document.getElementById('mobileBookingDot');
+            if (count > 0) {
+                navBadge.textContent = count;
+                navBadge.classList.remove('hidden');
+                mobileDot.classList.remove('hidden');
+            }
+        }
+
+        // Order Lookup Drawer
+        function openLookupDrawer() {
+            document.getElementById('lookupOverlay').classList.remove('hidden');
+            document.getElementById('lookupDrawer').classList.remove('translate-x-full');
+            renderBookingsList();
+        }
+
+        function closeLookupDrawer() {
+            document.getElementById('lookupOverlay').classList.add('hidden');
+            document.getElementById('lookupDrawer').classList.add('translate-x-full');
+        }
+
+        function renderBookingsList() {
+            const query = document.getElementById('lookupSearchInput').value.trim().toLowerCase();
+            const container = document.getElementById('bookingsListContainer');
+            const bookings = getBookings().filter(b =>
+                b.orderId.toLowerCase().includes(query) ||
+                b.phone.toLowerCase().includes(query) ||
+                b.name.toLowerCase().includes(query)
+            );
+
+            if (bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-12 h-12 rounded-2xl bg-zinc-900 text-zinc-600 flex items-center justify-center mx-auto mb-3 text-xl">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                        <p class="text-sm text-zinc-400">No bookings found.</p>
+                        <p class="text-xs text-zinc-600 mt-1">Submitted orders on this device will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = bookings.map(b => `
+                <div class="p-4 rounded-2xl bg-zinc-900/80 border border-zinc-800 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono font-bold text-xs text-amber-400">#${b.orderId}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold">${b.paymentMode}</span>
+                    </div>
+                    <h4 class="font-semibold text-sm text-white">${b.name} • ${b.category}</h4>
+                    <div class="text-xs text-zinc-400 flex justify-between">
+                        <span>${b.qty} × ${b.packageName}</span>
+                        <span class="font-bold text-white">₹${b.total.toLocaleString('en-IN')}</span>
+                    </div>
+                    <div class="text-[11px] text-zinc-500 flex items-center justify-between pt-2 border-t border-zinc-800/80">
+                        <span><i class="fa-regular fa-calendar mr-1"></i> ${b.deliveryDate}</span>
+                        <span>${b.phone}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+
+        // ==================== ADMIN AUTH & DASHBOARD LOGIC ====================
+        function isAdminLoggedIn() {
+            return localStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+        }
+
+        function syncAdminNavState() {
+            const label = document.getElementById('adminNavLabel');
+            const icon = document.getElementById('adminNavIcon');
+            if (isAdminLoggedIn()) {
+                label.textContent = 'Admin Panel';
+                icon.className = 'fa-solid fa-gauge-high text-xs text-emerald-400';
+            } else {
+                label.textContent = 'Admin Login';
+                icon.className = 'fa-solid fa-user-shield text-xs text-amber-400';
+            }
+        }
+
+        function openAdminEntry() {
+            if (isAdminLoggedIn()) {
+                openAdminPanel();
+            } else {
+                const modal = document.getElementById('adminLoginModal');
+                document.getElementById('adminLoginError').classList.add('hidden');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('adminLoginModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleAdminPasswordVisibility() {
+            const input = document.getElementById('adminPassword');
+            const eye = document.getElementById('adminPasswordEye');
+            if (input.type === 'password') {
+                input.type = 'text';
+                eye.className = 'fa-regular fa-eye-slash';
+            } else {
+                input.type = 'password';
+                eye.className = 'fa-regular fa-eye';
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('adminUsername').value.trim();
+            const pass = document.getElementById('adminPassword').value;
+            const errEl = document.getElementById('adminLoginError');
+
+            if (user === 'admin' && pass === 'svd2026') {
+                localStorage.setItem(ADMIN_SESSION_KEY, 'true');
+                errEl.classList.add('hidden');
+                document.getElementById('adminPassword').value = '';
+                closeAdminLoginModal();
+                syncAdminNavState();
+                openAdminPanel();
+                showToast('Welcome to Sri Varsha Digital Admin');
+            } else {
+                errEl.textContent = 'Invalid username or password.';
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        function handleAdminLogout() {
+            localStorage.removeItem(ADMIN_SESSION_KEY);
+            syncAdminNavState();
+            closeAdminPanel();
+            showToast('Logged out successfully');
+        }
+
+        function openAdminPanel() {
+            const modal = document.getElementById('adminPanelModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderAdminBookings();
+            renderAdminOffers();
+            renderAdminReels();
+        }
+
+        function closeAdminPanel() {
+            const modal = document.getElementById('adminPanelModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchAdminTab(tab, btn) {
+            document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                b.classList.remove('bg-amber-400', 'text-black', 'font-semibold');
+                b.classList.add('bg-zinc-900', 'text-zinc-300', 'font-medium');
+            });
+            btn.classList.add('bg-amber-400', 'text-black', 'font-semibold');
+            btn.classList.remove('bg-zinc-900', 'text-zinc-300', 'font-medium');
+
+            document.getElementById('adminTabBookings').classList.toggle('hidden', tab !== 'bookings');
+            document.getElementById('adminTabOffers').classList.toggle('hidden', tab !== 'offers');
+            document.getElementById('adminTabReels').classList.toggle('hidden', tab !== 'reels');
+        }
+
+        // ---- Admin Bookings Tab ----
+        function renderAdminBookings() {
+            const query = (document.getElementById('adminBookingSearch').value || '').trim().toLowerCase();
+            const allBookings = getBookings();
+            document.getElementById('adminTabBookingsCount').textContent = allBookings.length;
+
+            const filtered = allBookings.filter(b =>
+                b.orderId.toLowerCase().includes(query) ||
+                b.name.toLowerCase().includes(query) ||
+                b.phone.toLowerCase().includes(query)
+            );
+            const list = document.getElementById('adminBookingsList');
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800 text-center text-sm text-zinc-400">No bookings found.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(b => `
+                <div class="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-mono font-bold text-xs text-amber-400">#${b.orderId}</span>
+                            <span class="text-sm font-semibold text-white">${b.name}</span>
+                            <span class="text-xs text-zinc-400">• ${b.phone}</span>
+                        </div>
+                        <div class="text-xs text-zinc-300">
+                            ${b.qty} × ${b.packageName} <span class="text-zinc-500">(${b.category})</span>
+                            ${b.appliedOffer ? `<span class="ml-2 text-emerald-400 font-medium">[${b.appliedOffer}]</span>` : ''}
+                        </div>
+                        <div class="text-[11px] text-zinc-500">
+                            Delivery: ${b.deliveryDate} • Payment: ${b.paymentMode} • Total: <strong class="text-amber-400">₹${b.total.toLocaleString('en-IN')}</strong>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <select onchange="updateBookingStatus('${b.orderId}', this.value)" class="bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs font-semibold text-white focus:outline-none focus:border-amber-400">
+                            <option value="Pending" ${(b.status || 'Pending') === 'Pending' ? 'selected' : ''}>Pending</option>
+                            <option value="Confirmed" ${b.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                            <option value="Delivered" ${b.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                        </select>
+                        <button onclick="deleteAdminBooking('${b.orderId}')" class="w-9 h-9 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white flex items-center justify-center text-xs transition-colors" title="Remove booking">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateBookingStatus(orderId, status) {
+            const bookings = getBookings().map(b => b.orderId === orderId ? { ...b, status } : b);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+            showToast(`Order #${orderId} marked ${status}`);
+        }
+
+        function deleteAdminBooking(orderId) {
+            const bookings = getBookings().filter(b => b.orderId !== orderId);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+            updateBookingBadge();
+            renderAdminBookings();
+            showToast(`Order #${orderId} removed`);
+        }
+
+        // ---- Admin Offers Tab ----
+        function openOfferForm(offerId = '') {
+            const form = document.getElementById('adminOfferForm');
+            form.classList.remove('hidden');
+            if (offerId) {
+                const offer = getOffers().find(o => o.id === offerId);
+                if (!offer) return;
+                document.getElementById('offerFormHeading').textContent = 'Update Offer';
+                document.getElementById('offerFormId').value = offer.id;
+                document.getElementById('offerTitleInput').value = offer.title;
+                document.getElementById('offerCodeInput').value = offer.code;
+                document.getElementById('offerTypeInput').value = offer.type;
+                document.getElementById('offerValueInput').value = offer.value;
+                document.getElementById('offerDescInput').value = offer.description || '';
+                document.getElementById('offerActiveInput').checked = !!offer.active;
+                document.getElementById('offerTopAdInput').checked = offer.showInTopAd !== false;
+            } else {
+                document.getElementById('offerFormHeading').textContent = 'Create New Offer / Ad';
+                form.reset();
+                document.getElementById('offerFormId').value = '';
+                document.getElementById('offerActiveInput').checked = true;
+                document.getElementById('offerTopAdInput').checked = true;
+            }
+        }
+
+        function cancelOfferForm() {
+            document.getElementById('adminOfferForm').classList.add('hidden');
+        }
+
+        function saveAdminOffer(e) {
+            e.preventDefault();
+            const id = document.getElementById('offerFormId').value || `offer-${Date.now()}`;
+            const newOffer = {
+                id,
+                title: document.getElementById('offerTitleInput').value.trim(),
+                code: document.getElementById('offerCodeInput').value.trim().toUpperCase(),
+                type: document.getElementById('offerTypeInput').value,
+                value: Math.max(1, parseInt(document.getElementById('offerValueInput').value, 10) || 1),
+                description: document.getElementById('offerDescInput').value.trim(),
+                active: document.getElementById('offerActiveInput').checked,
+                showInTopAd: document.getElementById('offerTopAdInput').checked
+            };
+
+            const offers = getOffers();
+            const idx = offers.findIndex(o => o.id === id);
+            if (idx >= 0) offers[idx] = newOffer;
+            else offers.unshift(newOffer);
+
+            saveOffers(offers);
+            cancelOfferForm();
+            renderAdminOffers();
+            renderTopAdBanner();
+            renderPublicOffers();
+            populateOfferDropdown();
+            updatePriceCalculation();
+            showToast(`Offer "${newOffer.code}" saved!`);
+        }
+
+        function toggleOfferActive(id) {
+            const offers = getOffers().map(o => o.id === id ? { ...o, active: !o.active } : o);
+            saveOffers(offers);
+            renderAdminOffers();
+            renderTopAdBanner();
+            renderPublicOffers();
+            populateOfferDropdown();
+            updatePriceCalculation();
+        }
+
+        function deleteAdminOffer(id) {
+            const offers = getOffers().filter(o => o.id !== id);
+            saveOffers(offers);
+            if (appliedOfferId === id) appliedOfferId = '';
+            renderAdminOffers();
+            renderTopAdBanner();
+            renderPublicOffers();
+            populateOfferDropdown();
+            updatePriceCalculation();
+            showToast('Offer deleted');
+        }
+
+        function renderAdminOffers() {
+            const offers = getOffers();
+            document.getElementById('adminTabOffersCount').textContent = offers.length;
+            const list = document.getElementById('adminOffersList');
+            if (offers.length === 0) {
+                list.innerHTML = `<div class="md:col-span-2 p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800 text-center text-sm text-zinc-400">No offers added yet. Click <strong class="text-amber-400">+ Add Offer</strong> above to publish a live offer.</div>`;
+                return;
+            }
+
+            list.innerHTML = offers.map(o => `
+                <div class="p-4 rounded-2xl bg-zinc-900/70 border ${o.active ? 'border-amber-500/30' : 'border-zinc-800 opacity-70'} space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-black text-[11px] font-bold">
+                                    ${o.type === 'percent' ? `${o.value}% OFF` : `₹${o.value} OFF`}
+                                </span>
+                                <span class="font-mono text-xs text-amber-300 font-semibold">${o.code}</span>
+                            </div>
+                            <h5 class="font-display font-bold text-sm text-white mt-2">${o.title}</h5>
+                            ${o.description ? `<p class="text-xs text-zinc-400 mt-0.5">${o.description}</p>` : ''}
+                        </div>
+                        <button onclick="toggleOfferActive('${o.id}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${o.active ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-zinc-800 text-zinc-400 border border-zinc-700'}">
+                            ${o.active ? 'Active' : 'Inactive'}
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-800/80">
+                        <button onclick="openOfferForm('${o.id}')" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition-colors">
+                            Update
+                        </button>
+                        <button onclick="deleteAdminOffer('${o.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white text-xs font-semibold transition-colors">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ---- Admin Demo Reels Tab ----
+        function addAdminDemoReel(e) {
+            e.preventDefault();
+            const reels = getDemoReels();
+            const newReel = {
+                id: Date.now(),
+                title: document.getElementById('newReelTitle').value.trim(),
+                category: document.getElementById('newReelCategory').value,
+                duration: "0:30",
+                price: parseInt(document.getElementById('newReelPrice').value, 10) || 1500,
+                badge: "New",
+                videoUrl: document.getElementById('newReelUrl').value.trim(),
+                poster: "https://placehold.co/450x800/18181b/f59e0b?text=Sri+Varsha+Digital"
+            };
+            reels.unshift(newReel);
+            saveDemoReels(reels);
+            e.target.reset();
+            renderAdminReels();
+            renderDemoGrid(DEMO_REELS);
+            showToast('Demo reel added to showcase!');
+        }
+
+        function deleteAdminDemoReel(id) {
+            const reels = getDemoReels().filter(r => r.id !== id);
+            saveDemoReels(reels);
+            renderAdminReels();
+            renderDemoGrid(DEMO_REELS);
+            showToast('Demo reel removed');
+        }
+
+        function renderAdminReels() {
+            const reels = getDemoReels();
+            document.getElementById('adminTabReelsCount').textContent = reels.length;
+            const list = document.getElementById('adminReelsList');
+            list.innerHTML = reels.map(r => `
+                <div class="p-4 rounded-2xl bg-zinc-900/70 border border-zinc-800 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">${r.category}</span>
+                            <span class="text-xs font-semibold text-white">₹${r.price}</span>
+                        </div>
+                        <h5 class="font-display font-semibold text-sm text-white mt-1 truncate">${r.title}</h5>
+                        <p class="text-[11px] text-zinc-500 truncate mt-1">${r.videoUrl}</p>
+                    </div>
+                    <button onclick="deleteAdminDemoReel(${r.id})" class="w-full py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white text-xs font-semibold transition-colors">
+                        Remove Reel
+                    </button>
+                </div>
+            `).join('');
         }
     </script>
 </body>
