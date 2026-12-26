@@ -248,64 +248,8 @@
                 <p class="text-zinc-400 text-sm sm:text-base mt-2">No hidden charges. Crisp 4K HDR export with rich color grading &amp; beat-synced transitions.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Standard Reel -->
-                <div class="p-6 sm:p-8 rounded-3xl glass-card border border-zinc-800 hover:border-amber-400/50 transition-all flex flex-col">
-                    <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Starter</div>
-                    <h3 class="font-display font-bold text-2xl text-white mt-2">Standard Reel</h3>
-                    <div class="mt-4 flex items-baseline gap-1">
-                        <span class="font-display font-extrabold text-4xl text-white">₹1,000</span>
-                        <span class="text-zinc-500 text-sm">/ reel</span>
-                    </div>
-                    <ul class="mt-6 space-y-3 text-sm text-zinc-300 flex-1">
-                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Up to 45 seconds 9:16 video</li>
-                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Beat-synced cuts &amp; color grading</li>
-                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> 4K HDR ready export</li>
-                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> 24–48 Hr delivery</li>
-                    </ul>
-                    <button onclick="selectPackage('Standard Reel', 1000)" class="mt-8 w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition-colors">
-                        Select Standard Reel
-                    </button>
-                </div>
-
-                <!-- Cinematic Speed Ramp (Popular) -->
-                <div class="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-amber-500/15 to-zinc-900/90 border-2 border-amber-400 shadow-2xl shadow-amber-500/10 flex flex-col">
-                    <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-400 text-black text-[11px] font-extrabold uppercase tracking-wider shadow">Most Popular</span>
-                    <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Pro Choice</div>
-                    <h3 class="font-display font-bold text-2xl text-white mt-2">Cinematic Speed Ramp Reel</h3>
-                    <div class="mt-4 flex items-baseline gap-1">
-                        <span class="font-display font-extrabold text-4xl text-amber-400">₹1,500</span>
-                        <span class="text-zinc-400 text-sm">/ reel</span>
-                    </div>
-                    <ul class="mt-6 space-y-3 text-sm text-zinc-200 flex-1">
-                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Up to 60 seconds cinematic flow</li>
-                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Smooth speed ramps &amp; SFX hits</li>
-                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Signature LUT color grading</li>
-                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Priority 24 Hr express delivery</li>
-                    </ul>
-                    <button onclick="selectPackage('Cinematic Speed Ramp Reel', 1500)" class="mt-8 w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-bold text-sm hover:brightness-110 transition-all shadow-lg shadow-amber-500/25">
-                        Select Speed Ramp Reel
-                    </button>
-                </div>
-
-                <!-- Event Reels Bundle -->
-                <div class="p-6 sm:p-8 rounded-3xl glass-card border border-zinc-800 hover:border-amber-400/50 transition-all flex flex-col">
-                    <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Best Value</div>
-                    <h3 class="font-display font-bold text-2xl text-white mt-2">Event Reels Bundle</h3>
-                    <div class="mt-4 flex items-baseline gap-1">
-                        <span class="font-display font-extrabold text-4xl text-white">₹3,500</span>
-                        <span class="text-zinc-500 text-sm">/ 3 reels</span>
-                    </div>
-                    <ul class="mt-6 space-y-3 text-sm text-zinc-300 flex-1">
-                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> 3 full cinematic reels included</li>
-                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Ideal for weddings &amp; big events</li>
-                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Custom title cards &amp; sound design</li>
-                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> Dedicated support on WhatsApp</li>
-                    </ul>
-                    <button onclick="selectPackage('Event Reels Bundle', 3500)" class="mt-8 w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition-colors">
-                        Select Event Bundle
-                    </button>
-                </div>
+            <div id="packagesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS -->
             </div>
         </div>
     </section>
@@ -595,6 +539,9 @@
                     <i class="fa-solid fa-film"></i> Demo Reels
                     <span id="adminTabReelsCount" class="px-1.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-bold">0</span>
                 </button>
+                <button onclick="switchAdminTab('packages', this)" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 hover:text-white flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-boxes-stacked"></i> Packages
+                </button>
                 <button onclick="switchAdminTab('settings', this)" class="admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-medium bg-zinc-900 text-zinc-300 hover:text-white flex items-center gap-2 transition-all">
                     <i class="fa-solid fa-sliders"></i> Site Settings
                 </button>
@@ -749,6 +696,20 @@
                     <div id="adminReelsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
 
+                <!-- TAB 3B: PACKAGES -->
+                <div id="adminTabPackages" class="hidden space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-display font-bold text-base text-white">Edit Reel Packages</h4>
+                            <p class="text-xs text-zinc-400">Customize Starter, Pro Choice &amp; Best Value cards live on the homepage and booking dropdown.</p>
+                        </div>
+                        <button type="button" onclick="resetPackagesToDefault()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold transition-colors">
+                            Reset Defaults
+                        </button>
+                    </div>
+                    <div id="adminPackagesList" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+                </div>
+
                 <!-- TAB 4: SITE SETTINGS -->
                 <div id="adminTabSettings" class="hidden space-y-6">
                     <div>
@@ -855,8 +816,54 @@
         const TOP_AD_ENABLED_KEY = 'sri_varsha_digital_top_ad_enabled';
         const SIDE_AD_ENABLED_KEY = 'sri_varsha_digital_side_ad_enabled';
         const SETTINGS_KEY = 'sri_varsha_digital_settings';
+        const PACKAGES_KEY = 'sri_varsha_digital_packages';
 
         // Default Data
+        const DEFAULT_PACKAGES = [
+            {
+                id: 'pkg_starter',
+                badge: 'Starter',
+                name: 'Standard Reel',
+                price: 1000,
+                unit: '/ reel',
+                popular: false,
+                features: [
+                    'Up to 45 seconds 9:16 video',
+                    'Beat-synced cuts & color grading',
+                    '4K HDR ready export',
+                    '24–48 Hr delivery'
+                ]
+            },
+            {
+                id: 'pkg_pro',
+                badge: 'Pro Choice',
+                name: 'Cinematic Speed Ramp Reel',
+                price: 1500,
+                unit: '/ reel',
+                popular: true,
+                features: [
+                    'Up to 60 seconds cinematic flow',
+                    'Smooth speed ramps & SFX hits',
+                    'Signature LUT color grading',
+                    'Priority 24 Hr express delivery'
+                ]
+            },
+            {
+                id: 'pkg_value',
+                badge: 'Best Value',
+                name: 'Event Reels Bundle',
+                price: 3500,
+                unit: '/ 3 reels',
+                popular: false,
+                features: [
+                    '3 full cinematic reels included',
+                    'Ideal for weddings & big events',
+                    'Custom title cards & sound design',
+                    'Dedicated support on WhatsApp'
+                ]
+            }
+        ];
+
         const DEFAULT_SETTINGS = {
             upiId: 'srivarshadigital@ybl',
             whatsapp: '',
@@ -1031,6 +1038,161 @@
         function saveDemoReels(list) {
             localStorage.setItem(REELS_KEY, JSON.stringify(list));
         }
+        function getPackages() {
+            let list = safeJsonParse(PACKAGES_KEY, null);
+            if (!Array.isArray(list) || list.length === 0) {
+                list = DEFAULT_PACKAGES;
+                localStorage.setItem(PACKAGES_KEY, JSON.stringify(list));
+            }
+            return list;
+        }
+        function savePackagesList(list) {
+            localStorage.setItem(PACKAGES_KEY, JSON.stringify(list));
+        }
+        function renderPackages() {
+            const list = getPackages();
+            const grid = document.getElementById('packagesGrid');
+            if (grid) {
+                grid.innerHTML = list.map(p => {
+                    const priceNum = Number(p.price || 0);
+                    const featuresHtml = (p.features || []).map(f =>
+                        `<li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-amber-400"></i> ${f}</li>`
+                    ).join('');
+                    const safeName = String(p.name || '').replace(/'/g, "\\'");
+                    if (p.popular) {
+                        return `
+                        <div class="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-amber-500/15 to-zinc-900/90 border-2 border-amber-400 shadow-2xl shadow-amber-500/10 flex flex-col">
+                            <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-400 text-black text-[11px] font-extrabold uppercase tracking-wider shadow">Most Popular</span>
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-400">${p.badge || 'Pro Choice'}</div>
+                            <h3 class="font-display font-bold text-2xl text-white mt-2">${p.name}</h3>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="font-display font-extrabold text-4xl text-amber-400">₹${priceNum.toLocaleString('en-IN')}</span>
+                                <span class="text-zinc-400 text-sm">${p.unit || '/ reel'}</span>
+                            </div>
+                            <ul class="mt-6 space-y-3 text-sm text-zinc-200 flex-1">${featuresHtml}</ul>
+                            <button onclick="selectPackage('${safeName}', ${priceNum})" class="mt-8 w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-bold text-sm hover:brightness-110 transition-all shadow-lg shadow-amber-500/25">
+                                Select ${p.name}
+                            </button>
+                        </div>`;
+                    }
+                    return `
+                    <div class="p-6 sm:p-8 rounded-3xl glass-card border border-zinc-800 hover:border-amber-400/50 transition-all flex flex-col">
+                        <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">${p.badge || 'Package'}</div>
+                        <h3 class="font-display font-bold text-2xl text-white mt-2">${p.name}</h3>
+                        <div class="mt-4 flex items-baseline gap-1">
+                            <span class="font-display font-extrabold text-4xl text-white">₹${priceNum.toLocaleString('en-IN')}</span>
+                            <span class="text-zinc-500 text-sm">${p.unit || '/ reel'}</span>
+                        </div>
+                        <ul class="mt-6 space-y-3 text-sm text-zinc-300 flex-1">${featuresHtml}</ul>
+                        <button onclick="selectPackage('${safeName}', ${priceNum})" class="mt-8 w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm transition-colors">
+                            Select ${p.name}
+                        </button>
+                    </div>`;
+                }).join('');
+            }
+            const select = document.getElementById('bookPackage');
+            if (select) {
+                const prev = select.value;
+                select.innerHTML = list.map((p, idx) =>
+                    `<option value="${p.name}|${Number(p.price || 0)}" ${p.popular || idx === 1 ? 'selected' : ''}>${p.name} — ₹${Number(p.price || 0).toLocaleString('en-IN')}</option>`
+                ).join('');
+                if (prev && Array.from(select.options).some(o => o.value === prev)) {
+                    select.value = prev;
+                }
+            }
+        }
+        function renderAdminPackages() {
+            const container = document.getElementById('adminPackagesList');
+            if (!container) return;
+            const list = getPackages();
+            container.innerHTML = list.map(p => `
+                <form onsubmit="savePackageEdit(event, '${p.id}')" class="p-4 rounded-2xl bg-zinc-900 border ${p.popular ? 'border-amber-400/50' : 'border-zinc-800'} space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">${p.badge || 'Package'}</span>
+                        <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-300 cursor-pointer">
+                            <input id="pkgPop_${p.id}" type="checkbox" ${p.popular ? 'checked' : ''} class="accent-amber-400 w-3.5 h-3.5">
+                            Most Popular
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-zinc-400 mb-1">Badge Label</label>
+                        <input id="pkgBadge_${p.id}" type="text" value="${(p.badge || '').replace(/"/g, '&quot;')}" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-zinc-400 mb-1">Package Name</label>
+                        <input id="pkgName_${p.id}" type="text" value="${(p.name || '').replace(/"/g, '&quot;')}" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[10px] text-zinc-400 mb-1">Price (₹)</label>
+                            <input id="pkgPrice_${p.id}" type="number" min="1" value="${Number(p.price || 0)}" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-zinc-400 mb-1">Unit</label>
+                            <input id="pkgUnit_${p.id}" type="text" value="${(p.unit || '/ reel').replace(/"/g, '&quot;')}" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-zinc-400 mb-1">Features (one per line)</label>
+                        <textarea id="pkgFeat_${p.id}" rows="4" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400 resize-none">${(p.features || []).join('\n')}</textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition-colors">
+                        Save ${p.badge || 'Package'}
+                    </button>
+                </form>
+            `).join('');
+        }
+        async function savePackageEdit(e, id) {
+            e.preventDefault();
+            const badge = document.getElementById(`pkgBadge_${id}`).value.trim();
+            const name = document.getElementById(`pkgName_${id}`).value.trim();
+            const price = Math.max(1, parseInt(document.getElementById(`pkgPrice_${id}`).value, 10) || 1000);
+            const unit = document.getElementById(`pkgUnit_${id}`).value.trim() || '/ reel';
+            const popular = document.getElementById(`pkgPop_${id}`).checked;
+            const features = document.getElementById(`pkgFeat_${id}`).value
+                .split('\n')
+                .map(s => s.trim())
+                .filter(Boolean);
+
+            const list = getPackages().map((p, idx) => {
+                if (p.id === id) {
+                    return { ...p, badge, name, price, unit, popular, features };
+                }
+                return p;
+            });
+            savePackagesList(list);
+
+            if (sb) {
+                const idx = list.findIndex(p => p.id === id);
+                await sb.from('packages').upsert({
+                    id, badge, name, price, unit, popular, features,
+                    sort_order: idx >= 0 ? idx : 0,
+                    updated_at: new Date().toISOString()
+                });
+            }
+
+            renderPackages();
+            renderAdminPackages();
+            updatePriceCalculation();
+            showToast(`${badge} package updated live!`);
+        }
+        async function resetPackagesToDefault() {
+            savePackagesList(DEFAULT_PACKAGES);
+            if (sb) {
+                for (let i = 0; i < DEFAULT_PACKAGES.length; i++) {
+                    const p = DEFAULT_PACKAGES[i];
+                    await sb.from('packages').upsert({
+                        id: p.id, badge: p.badge, name: p.name, price: p.price,
+                        unit: p.unit, popular: p.popular, features: p.features,
+                        sort_order: i, updated_at: new Date().toISOString()
+                    });
+                }
+            }
+            renderPackages();
+            renderAdminPackages();
+            updatePriceCalculation();
+            showToast('Packages reset to defaults!');
+        }
         function isTopAdBannerEnabled() {
             const val = localStorage.getItem(TOP_AD_ENABLED_KEY);
             return val === null ? true : val === 'true';
@@ -1096,6 +1258,7 @@
             renderAdminBookings();
             renderAdminOffers();
             renderAdminReels();
+            renderAdminPackages();
             loadSiteSettingsForm();
             updateSupabaseStatusUI();
         }
@@ -1120,6 +1283,7 @@
             if (tab === 'bookings') renderAdminBookings();
             if (tab === 'offers') renderAdminOffers();
             if (tab === 'reels') renderAdminReels();
+            if (tab === 'packages') renderAdminPackages();
             if (tab === 'settings') loadSiteSettingsForm();
         }
         // ---------- Side Advertisement (Hero Right Box) ----------
@@ -1783,6 +1947,22 @@
                     renderDemoGrid(currentDemoFilter === 'All' ? rData : rData.filter(r => r.category === currentDemoFilter));
                 }
 
+                // 3B. Packages
+                const { data: pData } = await sb.from('packages').select('*').order('sort_order', { ascending: true });
+                if (Array.isArray(pData) && pData.length > 0) {
+                    savePackagesList(pData.map(p => ({
+                        id: p.id,
+                        badge: p.badge,
+                        name: p.name,
+                        price: Number(p.price || 0),
+                        unit: p.unit,
+                        popular: Boolean(p.popular),
+                        features: Array.isArray(p.features) ? p.features : []
+                    })));
+                    renderPackages();
+                    updatePriceCalculation();
+                }
+
                 // 4. Bookings
                 const { data: bData } = await sb.from('bookings').select('*').order('created_at', { ascending: false });
                 if (Array.isArray(bData)) {
@@ -2120,6 +2300,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('footerYear').textContent = new Date().getFullYear();
             applySiteSettings();
+            renderPackages();
             renderTopAdBanner();
             renderSideAd();
             renderDemoGrid(getDemoReels());
