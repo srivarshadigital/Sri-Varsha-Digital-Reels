@@ -1276,7 +1276,7 @@
             if (btn) {
                 btn.className = 'admin-tab-btn whitespace-nowrap px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold bg-amber-400 text-black flex items-center gap-2 transition-all';
             }
-            ['bookings', 'offers', 'reels', 'settings'].forEach(t => {
+            ['bookings', 'offers', 'reels', 'packages', 'settings'].forEach(t => {
                 const panel = document.getElementById('adminTab' + t.charAt(0).toUpperCase() + t.slice(1));
                 if (panel) panel.classList.toggle('hidden', t !== tab);
             });
