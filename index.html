@@ -2155,7 +2155,7 @@
             };
             localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
             if (sb) {
-                await sb.from('site_settings').upsert({
+                const { error } = await sb.from('site_settings').upsert({
                     id: 1,
                     upi_id: settings.upiId,
                     whatsapp: settings.whatsapp,
@@ -2166,6 +2166,11 @@
                     side_ad_enabled: isSideAdEnabled(),
                     updated_at: new Date().toISOString()
                 });
+                if (error) {
+                    console.error('Supabase settings error:', error);
+                    showToast(`Supabase error: ${error.message}`);
+                    return;
+                }
             }
             applySiteSettings();
             showToast('Site settings updated live!');
@@ -2304,12 +2309,9 @@
             });
             saveBookings(list);
             if (sb) {
-                const { error } = await sb
-                    .from('bookings')
-                    .update({ paid_amount: paidAmount, payment_status: nextStatus })
-                    .eq('order_id', orderId);
+                const { error } = await sb.from('offers').insert([newOffer]);
                 if (error) {
-                    console.error('Supabase payment update error:', error);
+                    console.error('Supabase offer error:', error);
                     showToast(`Supabase error: ${error.message}`);
                     return;
                 }
@@ -2322,12 +2324,9 @@
             const list = getBookings().map(b => b.orderId === orderId ? { ...b, paidAmount: total, paymentStatus: 'Paid' } : b);
             saveBookings(list);
             if (sb) {
-                const { error } = await sb
-                    .from('bookings')
-                    .update({ paid_amount: total, payment_status: 'Paid' })
-                    .eq('order_id', orderId);
+                const { error } = await sb.from('demo_reels').insert([reel]);
                 if (error) {
-                    console.error('Supabase mark paid error:', error);
+                    console.error('Supabase reel error:', error);
                     showToast(`Supabase error: ${error.message}`);
                     return;
                 }
