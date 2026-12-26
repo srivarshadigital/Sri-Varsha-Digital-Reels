@@ -1609,14 +1609,27 @@
                 grid.innerHTML = `<p class="col-span-full text-center text-zinc-500 py-10">No demo reels in this category yet.</p>`;
                 return;
             }
-            grid.innerHTML = list.map(r => `
+            grid.innerHTML = list.map(r => {
+                const isIg = /instagram\.com\/(?:reel|p)\/[A-Za-z0-9_-]+/i.test(String(r.url || ''));
+                const safeTitle = String(r.title || '').replace(/'/g, "\\'");
+                const safeCat = String(r.category || 'Reel').replace(/'/g, "\\'");
+                const mediaHtml = isIg
+                    ? `<div class="w-full h-full bg-gradient-to-br from-purple-900/70 via-zinc-950 to-amber-900/50 flex flex-col items-center justify-center p-6 text-center">
+                           <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 flex items-center justify-center text-white text-3xl shadow-xl mb-3">
+                               <i class="fa-brands fa-instagram"></i>
+                           </div>
+                           <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Instagram Reel</span>
+                           <p class="text-[11px] text-zinc-300 mt-1 line-clamp-2">${r.title}</p>
+                       </div>`
+                    : `<video src="${r.url}" loop muted playsinline preload="metadata" class="w-full h-full object-cover" onmouseenter="this.play().catch(()=>{})" onmouseleave="this.pause()"></video>`;
+                return `
                 <div class="rounded-3xl overflow-hidden glass-card border border-zinc-800 hover:border-amber-400/50 transition-all group flex flex-col">
                     <div class="relative aspect-[9/16] bg-zinc-950 overflow-hidden">
-                        <video src="${r.url}" loop muted playsinline preload="metadata" class="w-full h-full object-cover" onmouseenter="this.play().catch(()=>{})" onmouseleave="this.pause()"></video>
+                        ${mediaHtml}
                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none"></div>
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur text-[11px] font-semibold text-amber-400 border border-amber-400/30">${r.category}</span>
                         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur text-[11px] font-semibold text-white">${r.duration || '0:30'}</span>
-                        <button onclick="openVideoModal('${r.title.replace(/'/g, "\\'")}', '${r.url}')" class="absolute inset-0 flex items-center justify-center">
+                        <button onclick="openVideoModal('${safeTitle}', '${r.url}', '${safeCat}')" class="absolute inset-0 flex items-center justify-center">
                             <span class="w-14 h-14 rounded-full bg-amber-400/90 text-black flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
                                 <i class="fa-solid fa-play text-lg ml-0.5"></i>
                             </span>
@@ -1624,10 +1637,11 @@
                     </div>
                     <div class="p-4 flex items-center justify-between gap-2">
                         <h3 class="font-display font-bold text-sm text-white truncate">${r.title}</h3>
-                        <button onclick="openVideoModal('${r.title.replace(/'/g, "\\'")}', '${r.url}')" class="shrink-0 text-xs font-semibold text-amber-400 hover:text-amber-300">Watch</button>
+                        <button onclick="openVideoModal('${safeTitle}', '${r.url}', '${safeCat}')" class="shrink-0 text-xs font-semibold text-amber-400 hover:text-amber-300">Watch</button>
                     </div>
                 </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function filterDemos(cat, btn) {
@@ -1638,34 +1652,6 @@
             btn.className = 'demo-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-black transition-all';
             const all = getDemoReels();
             renderDemoGrid(cat === 'All' ? all : all.filter(r => r.category === cat));
-        }
-
-        function openVideoModal(title, url) {
-            const modal = document.getElementById('videoModal');
-            const player = document.getElementById('videoModalPlayer');
-            document.getElementById('videoModalTitle').textContent = title;
-            player.src = url;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            player.play().catch(() => {});
-        }
-
-        function closeVideoModal() {
-            const modal = document.getElementById('videoModal');
-            const player = document.getElementById('videoModalPlayer');
-            player.pause();
-            player.src = '';
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function previewCustomVideoUrl() {
-            const url = document.getElementById('customDemoUrlInput').value.trim();
-            if (!url) {
-                showToast('Please paste an MP4 video URL first.');
-                return;
-            }
-            openVideoModal('Custom Video Preview', url);
         }
 
         // ---------- Booking & Pricing ----------
