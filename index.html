@@ -427,16 +427,78 @@
     </footer>
 
     <!-- ================= FULLSCREEN VIDEO MODAL ================= -->
-    <div id="videoModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm items-center justify-center p-4" onclick="closeVideoModal(event)">
-        <div class="relative w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between px-4 py-3 border-b border-zinc-800">
-                <h3 id="videoModalTitle" class="font-display font-bold text-sm text-white truncate pr-4">Demo Reel Preview</h3>
-                <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 flex items-center justify-center">
+    <div id="videoModal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md items-center justify-center p-2 sm:p-4" onclick="closeVideoModal(event)">
+        <div class="relative w-full max-w-[390px] h-[90vh] max-h-[780px] bg-black border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col" onclick="event.stopPropagation()">
+            <!-- Top Instagram Reels Header -->
+            <div class="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/80 via-black/40 to-transparent pointer-events-none">
+                <div class="flex items-center gap-2 pointer-events-auto">
+                    <i class="fa-brands fa-instagram text-amber-400 text-lg"></i>
+                    <span class="font-display font-bold text-sm text-white tracking-wide">Reels Demo</span>
+                </div>
+                <button onclick="closeVideoModal()" class="pointer-events-auto w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 backdrop-blur text-white flex items-center justify-center border border-white/15">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="aspect-[9/16] bg-black max-h-[75vh] mx-auto">
-                <video id="videoModalPlayer" controls playsinline class="w-full h-full object-contain"></video>
+
+            <!-- Video / Instagram Embed Container -->
+            <div class="relative flex-1 w-full h-full bg-black flex items-center justify-center overflow-hidden">
+                <video id="videoModalPlayer" loop playsinline class="w-full h-full object-cover cursor-pointer" onclick="toggleReelModalPlay()"></video>
+                <iframe id="videoModalIframe" class="hidden w-full h-full border-0 bg-black" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+
+                <!-- Center Play/Pause Flash Icon -->
+                <div id="reelPlayOverlay" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200">
+                    <div class="w-16 h-16 rounded-full bg-black/60 backdrop-blur flex items-center justify-center text-white text-2xl">
+                        <i id="reelPlayOverlayIcon" class="fa-solid fa-play ml-1"></i>
+                    </div>
+                </div>
+
+                <!-- Right Side Instagram-style Actions -->
+                <div class="absolute right-3 bottom-24 z-20 flex flex-col items-center gap-4">
+                    <button type="button" onclick="toggleReelLike()" class="flex flex-col items-center gap-1 text-white">
+                        <span class="w-10 h-10 rounded-full bg-black/45 backdrop-blur flex items-center justify-center border border-white/15 hover:scale-110 transition-transform">
+                            <i id="reelLikeIcon" class="fa-regular fa-heart text-lg"></i>
+                        </span>
+                        <span id="reelLikeCount" class="text-[10px] font-semibold">1.2k</span>
+                    </button>
+                    <button id="reelMuteBtn" type="button" onclick="toggleReelMute()" class="flex flex-col items-center gap-1 text-white">
+                        <span class="w-10 h-10 rounded-full bg-black/45 backdrop-blur flex items-center justify-center border border-white/15 hover:scale-110 transition-transform">
+                            <i id="reelMuteIcon" class="fa-solid fa-volume-high text-base"></i>
+                        </span>
+                        <span class="text-[10px] font-semibold">Audio</span>
+                    </button>
+                    <a href="#book" onclick="closeVideoModal()" class="flex flex-col items-center gap-1 text-white">
+                        <span class="w-10 h-10 rounded-full bg-amber-400 text-black flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-calendar-check text-base"></i>
+                        </span>
+                        <span class="text-[10px] font-bold text-amber-300">Book</span>
+                    </a>
+                </div>
+
+                <!-- Bottom Info Overlay -->
+                <div class="absolute bottom-0 inset-x-0 z-10 p-4 pt-12 bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-black text-xs font-bold">
+                            <i class="fa-solid fa-clapperboard"></i>
+                        </div>
+                        <span class="font-display font-bold text-sm text-white">@srivarshadigital</span>
+                        <span id="videoModalCategory" class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold">Reel</span>
+                    </div>
+                    <h3 id="videoModalTitle" class="font-display font-semibold text-sm text-white truncate pr-14">Demo Reel Preview</h3>
+                    <div class="mt-1.5 flex items-center gap-2 text-[11px] text-zinc-300">
+                        <i class="fa-solid fa-music text-amber-400 text-[10px]"></i>
+                        <span class="truncate">Original Audio • Sri Varsha Digital Studio</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prev / Next Reel Navigation -->
+            <div class="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-2">
+                <button id="reelPrevBtn" type="button" onclick="navigateReelModal(-1)" class="w-9 h-9 rounded-full bg-black/50 hover:bg-amber-400 hover:text-black backdrop-blur text-white flex items-center justify-center border border-white/15 transition-colors" title="Previous Reel">
+                    <i class="fa-solid fa-chevron-up text-xs"></i>
+                </button>
+                <button id="reelNextBtn" type="button" onclick="navigateReelModal(1)" class="w-9 h-9 rounded-full bg-black/50 hover:bg-amber-400 hover:text-black backdrop-blur text-white flex items-center justify-center border border-white/15 transition-colors" title="Next Reel">
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </button>
             </div>
         </div>
     </div>
@@ -685,79 +747,67 @@
                                 <input id="reelDuration" type="text" placeholder="0:32" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
                             </div>
                         </div>
-                        <div class="flex flex-col sm:flex-row gap-3">
-                            <input id="reelUrl" type="url" required placeholder="Direct MP4 Video URL (https://...)" class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
-                            <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition-colors">
-                                <i class="fa-solid fa-plus mr-1"></i> Add Reel
+                        <div>
+                            <label class="block text-[11px] text-zinc-400 mb-1">Video URL (MP4 or Instagram Reel link) *</label>
+                            <input id="reelUrl" type="url" required placeholder="https://www.instagram.com/reel/... or https://example.com/video.mp4" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition-colors">
+                                <i class="fa-solid fa-plus mr-1"></i> Add Demo Reel
                             </button>
                         </div>
                     </form>
-
-                    <div id="adminReelsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    <div id="adminReelsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
 
-                <!-- TAB 3B: PACKAGES -->
-                <div id="adminTabPackages" class="hidden space-y-5">
+                <!-- TAB 4: PACKAGES -->
+                <div id="adminTabPackages" class="hidden space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h4 class="font-display font-bold text-base text-white">Edit Reel Packages</h4>
-                            <p class="text-xs text-zinc-400">Customize Starter, Pro Choice &amp; Best Value cards live on the homepage and booking dropdown.</p>
+                            <h4 class="font-display font-bold text-base text-white">Edit Packages (Starter, Pro Choice, Best Value)</h4>
+                            <p class="text-[11px] text-zinc-400">Changes update the pricing cards, booking dropdown, and Supabase live.</p>
                         </div>
-                        <button type="button" onclick="resetPackagesToDefault()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold transition-colors">
+                        <button type="button" onclick="resetPackagesToDefault()" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition-colors">
                             Reset Defaults
                         </button>
                     </div>
-                    <div id="adminPackagesList" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+                    <div id="adminPackagesList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
                 </div>
 
-                <!-- TAB 4: SITE SETTINGS -->
-                <div id="adminTabSettings" class="hidden space-y-6">
-                    <div>
-                        <h4 class="font-display font-bold text-base text-white">Site &amp; Business Settings</h4>
-                        <p class="text-xs text-zinc-400">Customize your contact info, UPI ID, and hero banner text live.</p>
-                    </div>
-                    <!-- Supabase Connection Box -->
-                    <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-2.5">
-                            <span id="supabaseStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                            <div>
-                                <div class="text-xs font-bold text-white" id="supabaseStatusText">Supabase: Local Fallback Mode</div>
-                                <div class="text-[11px] text-zinc-400">Paste your Supabase URL &amp; Anon Key in the script to enable live cloud sync.</div>
-                            </div>
-                        </div>
-                    </div>
+                <!-- TAB 5: SITE SETTINGS -->
+                <div id="adminTabSettings" class="hidden space-y-4">
                     <form onsubmit="saveSiteSettings(event)" class="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Official UPI ID</label>
-                                <input id="settingUpiId" type="text" required placeholder="srivarshadigital@ybl" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">WhatsApp Number (with 91)</label>
-                                <input id="settingWhatsapp" type="text" placeholder="e.g., 919876543210" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
-                            </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="font-display font-bold text-sm text-white flex items-center gap-2">
+                                <i class="fa-solid fa-sliders text-amber-400"></i> Site Settings
+                            </h4>
+                            <span id="supabaseStatusBadge" class="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-bold">Local Mode</span>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Hero Status Badge Text</label>
-                                <input id="settingHeroBadge" type="text" required placeholder="Booking Open • 24–48 Hr Express Delivery" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                                <label class="block text-[11px] text-zinc-400 mb-1">Official UPI ID</label>
+                                <input id="settingUpiId" type="text" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-medium text-zinc-400 mb-1">Hero Starting Price Label</label>
-                                <input id="settingStartingPrice" type="text" required placeholder="₹1,000" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                                <label class="block text-[11px] text-zinc-400 mb-1">WhatsApp Number (with country code)</label>
+                                <input id="settingWhatsapp" type="text" placeholder="e.g., 919876543210" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-zinc-400 mb-1">Hero Status Badge Text</label>
+                                <input id="settingHeroBadge" type="text" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-zinc-400 mb-1">Hero Starting Price Label</label>
+                                <input id="settingStartingPrice" type="text" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
                             </div>
                         </div>
                         <div>
-                            <label class="block text-[11px] font-medium text-zinc-400 mb-1">Hero Tagline</label>
-                            <textarea id="settingHeroTagline" rows="2" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400 resize-none"></textarea>
+                            <label class="block text-[11px] text-zinc-400 mb-1">Hero Tagline</label>
+                            <textarea id="settingHeroTagline" rows="2" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400 resize-none"></textarea>
                         </div>
-                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                            <button type="button" onclick="resetSiteSettings()" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold text-xs transition-colors">
-                                Reset Defaults
-                            </button>
-                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition-colors">
-                                Save Settings Live
-                            </button>
+                        <div class="flex flex-wrap items-center justify-end gap-2">
+                            <button type="button" onclick="resetSiteSettings()" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition-colors">Reset Defaults</button>
+                            <button type="submit" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition-colors">Save Settings</button>
                         </div>
                     </form>
                 </div>
@@ -765,47 +815,154 @@
         </div>
     </div>
 
-    <!-- ================= FLOATING SIDE ADVERTISEMENT (Replaced by Hero Right Ad) ================= -->
-    <aside id="floatingSideAd" class="hidden">
-        <div id="floatingSideAdContent"></div>
-    </aside>
-
     <!-- ================= TOAST NOTIFICATION ================= -->
-    <div id="toastBox" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-zinc-900 border border-amber-400/50 text-white text-xs sm:text-sm font-semibold shadow-2xl">
+    <div id="toastBox" class="hidden fixed bottom-5 right-5 z-[60] bg-zinc-900 border border-amber-400/50 text-white px-4 py-3 rounded-2xl shadow-2xl items-center gap-2.5 text-xs font-semibold">
         <i class="fa-solid fa-circle-check text-amber-400"></i>
-        <span id="toastMessage">Done!</span>
+        <span id="toastMessage">Done</span>
     </div>
 
-    <!-- ================= JAVASCRIPT ================= -->
     <script>
-        // ============================================================
-        // SUPABASE CONFIGURATION
-        // ============================================================
+        // ---------- Supabase Configuration ----------
         const SUPABASE_URL = 'https://ssvdczribxtnzpyuptes.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzdmRjenJpYnh0bnpweXVwdGVzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMTQ0MDIsImV4cCI6MjExMzc5MDQwMn0.AQ9fsNHw1M_zFyvRrlIA2XfK7zo4ZvgtadfvTlkNWrY';
-
-        const isSupabaseConfigured =
-            typeof window.supabase !== 'undefined' &&
-            SUPABASE_URL &&
-            SUPABASE_URL !== 'YOUR_SUPABASE_URL' &&
-            SUPABASE_ANON_KEY &&
-            SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
-
-        const sb = isSupabaseConfigured
+        const sb = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
             : null;
 
         function updateSupabaseStatusUI() {
-            const dot = document.getElementById('supabaseStatusDot');
-            const text = document.getElementById('supabaseStatusText');
-            if (!dot || !text) return;
+            const badge = document.getElementById('supabaseStatusBadge');
+            if (!badge) return;
             if (sb) {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
-                text.textContent = 'Supabase: Connected & Syncing Live';
+                badge.textContent = 'Supabase Connected';
+                badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold';
             } else {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
-                text.textContent = 'Supabase: Local Fallback Mode (Add keys in index.html)';
+                badge.textContent = 'Local Mode';
+                badge.className = 'px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-bold';
             }
+        }
+
+        function openVideoModal(title, url, category = 'Reel') {
+            const modal = document.getElementById('videoModal');
+            const player = document.getElementById('videoModalPlayer');
+            const iframe = document.getElementById('videoModalIframe');
+            const muteBtn = document.getElementById('reelMuteBtn');
+            const titleEl = document.getElementById('videoModalTitle');
+            const catEl = document.getElementById('videoModalCategory');
+            const likeIcon = document.getElementById('reelLikeIcon');
+
+            if (titleEl) titleEl.textContent = title || 'Demo Reel Preview';
+            if (catEl) catEl.textContent = category || 'Reel';
+            if (likeIcon) likeIcon.className = 'fa-regular fa-heart text-lg';
+
+            // Track current index for Prev/Next Instagram-style navigation
+            const reels = getDemoReels();
+            window._currentReelIndex = reels.findIndex(r => r.url === url);
+
+            // Detect Instagram Reel URL and convert to embed
+            const igMatch = String(url || '').match(/instagram\.com\/(?:reel|p)\/([A-Za-z0-9_-]+)/i);
+            if (igMatch && igMatch[1]) {
+                player.pause();
+                player.src = '';
+                player.classList.add('hidden');
+                if (muteBtn) muteBtn.classList.add('hidden');
+                iframe.src = `https://www.instagram.com/reel/${igMatch[1]}/embed/`;
+                iframe.classList.remove('hidden');
+            } else {
+                iframe.src = '';
+                iframe.classList.add('hidden');
+                player.classList.remove('hidden');
+                if (muteBtn) muteBtn.classList.remove('hidden');
+                player.src = url;
+                player.muted = false;
+                const muteIcon = document.getElementById('reelMuteIcon');
+                if (muteIcon) muteIcon.className = 'fa-solid fa-volume-high text-base';
+                player.play().catch(() => {
+                    player.muted = true;
+                    if (muteIcon) muteIcon.className = 'fa-solid fa-volume-xmark text-base';
+                    player.play().catch(() => {});
+                });
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const player = document.getElementById('videoModalPlayer');
+            const iframe = document.getElementById('videoModalIframe');
+            player.pause();
+            player.src = '';
+            if (iframe) iframe.src = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleReelModalPlay() {
+            const player = document.getElementById('videoModalPlayer');
+            const overlay = document.getElementById('reelPlayOverlay');
+            const icon = document.getElementById('reelPlayOverlayIcon');
+            if (!player || player.classList.contains('hidden')) return;
+            if (player.paused) {
+                player.play().catch(() => {});
+                if (icon) icon.className = 'fa-solid fa-play ml-1';
+            } else {
+                player.pause();
+                if (icon) icon.className = 'fa-solid fa-pause';
+            }
+            if (overlay) {
+                overlay.classList.remove('opacity-0');
+                overlay.classList.add('opacity-100');
+                clearTimeout(window._reelOverlayTimer);
+                window._reelOverlayTimer = setTimeout(() => {
+                    overlay.classList.remove('opacity-100');
+                    overlay.classList.add('opacity-0');
+                }, 450);
+            }
+        }
+
+        function toggleReelMute() {
+            const player = document.getElementById('videoModalPlayer');
+            const icon = document.getElementById('reelMuteIcon');
+            if (!player) return;
+            player.muted = !player.muted;
+            if (icon) {
+                icon.className = player.muted ? 'fa-solid fa-volume-xmark text-base' : 'fa-solid fa-volume-high text-base';
+            }
+        }
+
+        function toggleReelLike() {
+            const icon = document.getElementById('reelLikeIcon');
+            const countEl = document.getElementById('reelLikeCount');
+            if (!icon) return;
+            const liked = icon.classList.contains('fa-solid');
+            if (liked) {
+                icon.className = 'fa-regular fa-heart text-lg';
+                if (countEl) countEl.textContent = '1.2k';
+            } else {
+                icon.className = 'fa-solid fa-heart text-lg text-rose-500';
+                if (countEl) countEl.textContent = '1.3k';
+            }
+        }
+
+        function navigateReelModal(dir) {
+            const reels = getDemoReels();
+            if (!reels.length) return;
+            let idx = typeof window._currentReelIndex === 'number' && window._currentReelIndex >= 0
+                ? window._currentReelIndex
+                : 0;
+            idx = (idx + dir + reels.length) % reels.length;
+            const next = reels[idx];
+            openVideoModal(next.title, next.url, next.category);
+        }
+
+        function previewCustomVideoUrl() {
+            const url = document.getElementById('customDemoUrlInput').value.trim();
+            if (!url) {
+                showToast('Please paste an MP4 or Instagram Reel URL first.');
+                return;
+            }
+            openVideoModal('Custom Reel Preview', url, 'Preview');
         }
 
         // Storage Keys (Local Fallback Cache)
